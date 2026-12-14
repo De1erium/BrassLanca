@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coal &amp; Cotton">
+<meta name="theme-color" content="#111317">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Coal &amp; Cotton</title>
+<meta name="claude:search" content="A solo economic board game for a tablet or browser: build cotton mills, coal mines, ironworks, ports and shipyards across a map of industrial Lancashire, connect towns with canals and then railways, and race three computer opponents for victory points over two eras. It plays like a heavy Euro-style network and industry game, with a tappable map, coal and iron markets, cards and turn order by money spent.">
+<style>
+:root{color-scheme:dark;--bg:#111317;--panel:#1a1e24;--panel2:#222831;--ink:#e8e3d8;--mute:#8e97a3;--line:#2e353f;--accent:#e8a514;--brick:#c4472f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cotton" viewBox="0 0 24 24"><path fill="currentColor" d="M2 21V12l5 3v-3l5 3v-3l5 3V4h3v17z"/><rect x="5" y="17" width="2" height="2" fill="#000" opacity=".35"/><rect x="10" y="17" width="2" height="2" fill="#000" opacity=".35"/><rect x="15" y="17" width="2" height="2" fill="#000" opacity=".35"/></symbol>
+<symbol id="i-coal" viewBox="0 0 24 24"><circle cx="7.5" cy="8.6" r="2.6" fill="currentColor"/><circle cx="12" cy="7.4" r="3" fill="currentColor"/><circle cx="16.5" cy="8.6" r="2.6" fill="currentColor"/><path fill="currentColor" d="M2 10.5h20l-2.4 7.5H4.4z"/><path d="M5.5 12.5l1.4 4M12 12.5v4M18.5 12.5l-1.4 4" stroke="#000" stroke-opacity=".45" stroke-width="1.3"/><circle cx="7.5" cy="20" r="2.2" fill="currentColor"/><circle cx="16.5" cy="20" r="2.2" fill="currentColor"/><circle cx="7.5" cy="20" r=".8" fill="#000" fill-opacity=".5"/><circle cx="16.5" cy="20" r=".8" fill="#000" fill-opacity=".5"/></symbol>
+<symbol id="i-iron" viewBox="0 0 24 24"><path fill="currentColor" d="M4 21V11l5-3V3h3v4l8 4v10z"/><path fill="#000" opacity=".35" d="M10 21v-5a2 2 0 0 1 4 0v5z"/></symbol>
+<symbol id="i-port" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 6v15M7 10h10M4 14c0 4 3.5 7 8 7s8-3 8-7"/><circle cx="12" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-canal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M2 9q5-5 10 0t10 0M2 17q5-5 10 0t10 0"/></symbol><symbol id="i-rail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M8 2v20M16 2v20M4 5h16M4 10h16M4 15h16M4 20h16"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path fill="currentColor" d="M2 15h20l-3.5 6h-13zM6 13V8h5V3h2v5h5v5z"/></symbol>
+</defs></svg>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto minmax(380px,1fr) auto;grid-template-areas:"bar bar" "board side" "mat side";height:100vh;height:100dvh}
+#bar{grid-area:bar;position:relative;z-index:30!important;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px;box-shadow:0 2px 10px #0008}
+#boardWrap{grid-area:board;background:radial-gradient(circle at 40% 40%,#232a33,#0c0e11);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+#map{width:100%;height:100%;touch-action:manipulation}
+#side{grid-area:side;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px}
+#mat{grid-area:mat;background:var(--panel);border-top:1px solid var(--line);padding:6px 12px 10px;overflow:visible;position:relative;z-index:5}
+@media (max-width:900px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60vh auto auto;grid-template-areas:"bar" "board" "mat" "side";height:auto}#bar{position:sticky;top:0}#side{border-left:0}#mat{max-height:none}}
+.barrow{display:flex;gap:12px;align-items:flex-start}
+.eraB{flex:none;display:flex;align-items:center;gap:8px;border-radius:8px;padding:5px 12px 5px 9px;color:#fff;box-shadow:inset 0 0 0 1px #fff3}.eraB.cn{background:#1f6d9e}.eraB.rl{background:#7a5a2c}
+.eraB svg{width:22px;height:22px}.eraB small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;opacity:.9}.eraB b{display:block;font-size:20px;line-height:1.1}
+.prompt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.prompt .msg{font-weight:600;font-size:18px}.prompt .msg i{font-style:normal;color:var(--accent)}
+.btn{min-height:44px;font-size:17px;border:1px solid #3b4450;background:var(--panel2);border-radius:6px;padding:5px 12px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--accent)}.btn:disabled{opacity:.35;cursor:default}
+.btn.go{background:#2f63b3;border-color:#3d74c8;color:#fff}.btn.warn{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn small{font-size:14px;font-weight:400;color:#aab3bf;margin-left:4px}
+.opts{position:fixed;right:0;top:var(--barH,70px);bottom:0;width:310px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding:10px;background:#1a1e24;border:1px solid #3b4450;border-radius:8px;box-shadow:0 10px 30px #000c;z-index:10}
+.opt{text-align:left;min-height:46px;font-size:16.5px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:6px 10px}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:10px}.om{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.tgs{display:flex;flex-wrap:wrap;gap:4px;width:100%}.tg{font-size:13px;padding:1px 7px;border-radius:9px;background:#ffffff14;color:#c9d1db}.tg.ok{background:#2a8a5233;color:#9be3b8}.tg.warn{background:#e8a51433;color:#ffd98a}.pr2{flex:none;font-weight:800;font-size:18px;color:#ffd98a}.rdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:0}.om .ic{width:24px;height:24px}
+.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}.devp .ic{width:26px;height:26px}
+.hint{color:var(--mute);font-size:14.5px}
+.pp{background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.pp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pp h3{margin:0;padding:7px 10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.pp h3 span{font-size:14px;font-weight:600;background:#0006;border-radius:10px;padding:1px 8px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;padding:6px 4px 2px}
+.stats b{display:block;font-size:19px}.stats small{color:var(--mute);font-size:13px}
+.next{display:flex;gap:4px;padding:4px 8px 8px;flex-wrap:wrap}
+.mt{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:700;border-radius:4px;padding:2px 5px;background:#0005}
+.mt svg,.ic{width:18px;height:18px}
+h2{font-size:15px;margin:12px 0 6px;color:var(--mute);font-weight:600}
+.log{font-size:14.5px;max-height:300px;overflow-y:auto;background:#0003;border-radius:6px;padding:4px 8px}
+.log p{margin:0;padding:3px 0 3px 7px;border-bottom:1px solid #ffffff0d}
+.log p.rh{margin:8px 0 4px;padding:7px 10px;border:0;border-left:5px solid var(--accent);border-radius:6px;background:#e8a51426;color:#ffd98a;font-weight:700}
+.log p.rs{padding:5px 10px;border:0;border-left:5px solid #5cc4ff;border-radius:6px;background:#5cc4ff1f;color:#bfe9ff;font-weight:600}
+.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.hand{display:flex;gap:6px;flex-wrap:wrap}
+.cardf{width:84px;height:110px;border-radius:7px;border:2px solid #0008;background:linear-gradient(#ece3cf,#d6c8a8);color:#2a2217;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px;font-size:13px;font-weight:700;text-align:center;box-shadow:0 3px 8px #0007}
+.cardf .ti{font-size:13.5px;line-height:1.1;overflow-wrap:break-word}.cardf svg{width:32px;height:32px}.cardf .ss{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.cardf .ss svg{width:16px;height:16px}.cardf .ss.many svg{width:13px;height:13px}
+button.cardf{cursor:pointer}button.cardf:hover{outline:3px solid var(--accent)}
+.cardf.ind{background:linear-gradient(#d9e2ea,#aebdcb)}
+.ind-mat{display:grid;grid-template-columns:auto repeat(4,minmax(96px,140px));gap:4px;font-size:13.5px;min-width:520px;margin-top:6px}
+.ind-mat .lab{display:flex;align-items:center;gap:5px;font-weight:600;padding-right:6px;min-width:max-content;white-space:nowrap}
+.it{border-radius:5px;padding:2px 5px;background:#0004;border:1px solid var(--line);line-height:1.25}
+.eb{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:800;padding:0 4px;border-radius:3px;margin-left:3px;vertical-align:1px;line-height:15px}.eb svg{width:11px;height:11px}.eb.c{background:#1f6d9e;color:#e3f5ff}.eb.r{background:#7a6a4c;color:#fff4df}
+.it.cur{border-color:var(--accent);background:#e8a5141f}.it.gone{opacity:.25}
+.it b{font-size:15px}
+.over{background:var(--brick);color:#fff;padding:10px 12px;border-radius:8px}
+.over ol{margin:4px 0 8px;padding-left:20px}
+details{margin-top:12px;font-size:15px}.indd{margin-top:0;position:relative}.indpanel{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;background:#1a1e24f7;border:1px solid #3b4450;border-radius:10px;box-shadow:0 12px 34px #000d;padding:10px 12px;max-height:62vh;overflow:auto;width:max-content;max-width:min(720px,94vw)}
+@media (max-width:900px),(orientation:portrait){.opts{position:static;width:auto;max-height:32vh;margin-top:8px;box-shadow:none}.indpanel{position:static;box-shadow:none;max-width:none;width:auto;margin-top:6px}}.indd summary{font-size:16px;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.indd summary::-webkit-details-marker{display:none}.indd summary{list-style:none}.indd summary::before{content:'▸';font-size:18px;color:var(--accent)}.indd[open] summary::before{content:'▾'}.indd summary .ic{vertical-align:-3px;margin-left:6px}summary{cursor:pointer;font-weight:600;min-height:32px}details li{margin:3px 0}
+.pop{animation:pop .7s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(1.6);opacity:.2}60%{transform:scale(.92)}100%{transform:scale(1);opacity:1}}
+.glow{animation:glow 1.2s ease-in-out}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+<div id="app">
+  <div id="bar"><div class="prompt"><span class="msg">Loading…</span></div></div>
+  <div id="boardWrap"><svg id="map" viewBox="0 0 1010 940" role="img" aria-label="Game board: Lancashire towns, links, industries and markets"></svg></div>
+  <div id="mat"></div>
+  <div id="side"></div>
+</div>
+<script>
+{
+/* ---------- data ----------
+   Board and tile data follow Brass: Lancashire as published (19 build locations, card mix, tile stats).
+   Unverified approximations are marked APPROX. */
+const TYPES=['cotton','coal','iron','port','ship'];
+const TNAME={cotton:'Cotton Mill',coal:'Coal Mine',iron:'Iron Works',port:'Port',ship:'Shipyard'};
+const TABBR={cotton:'M',coal:'C',iron:'I',port:'P',ship:'S'};
+const TCOL={cotton:'#e2a6ff',coal:'#f2f2f2',iron:'#ffa24a',port:'#5cd0ff',ship:'#47f0cf'};
+const TCOLD={cotton:'#6e2f96',coal:'#151515',iron:'#a8430a',port:'#0f5590',ship:'#0b6b64'};
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const onColor=c=>lum(c)>.55?'#111':'#fff';
+const RM=['0','I','II','III','IV'];
+// inc = spaces on the progress track; every flipped tile is worth 1 link point
+const TILES={
+ cotton:[{l:1,n:3,cost:12,vp:5,inc:5,e1:1},{l:2,n:3,cost:14,coal:1,vp:5,inc:4},{l:3,n:3,cost:16,coal:1,iron:1,vp:9,inc:3},{l:4,n:3,cost:18,coal:1,iron:1,vp:12,inc:2}],
+ coal:[{l:1,n:1,cost:5,out:2,vp:1,inc:4,e1:1},{l:2,n:2,cost:7,out:3,vp:2,inc:7},{l:3,n:2,cost:8,iron:1,out:4,vp:3,inc:6},{l:4,n:2,cost:10,iron:1,out:5,vp:4,inc:5}],
+ iron:[{l:1,n:1,cost:5,coal:1,out:4,vp:3,inc:3,e1:1},{l:2,n:1,cost:7,coal:1,out:4,vp:5,inc:3},{l:3,n:1,cost:9,coal:1,out:5,vp:7,inc:2},{l:4,n:1,cost:12,coal:1,out:6,vp:9,inc:1}],
+ port:[{l:1,n:2,cost:6,vp:2,inc:3,e1:1},{l:2,n:2,cost:7,vp:4,inc:3},{l:3,n:2,cost:8,vp:6,inc:4},{l:4,n:2,cost:9,vp:9,inc:4}],
+ ship:[{l:0,n:2,cost:0,vp:0,inc:0,nb:1},{l:1,n:2,cost:16,coal:1,iron:1,vp:10,inc:2,e1:1},{l:2,n:2,cost:25,coal:1,iron:1,vp:18,inc:1,e2:1}]
+};
+// a: market trade icon (external markets; every port tile also has one); g: link points of a location with no build spaces
+const TOWNS={
+ Scotland:{x:318,y:52,s:[],a:1,g:2,ext:1},
+ 'Barrow-in-Furness':{x:156,y:92,s:['ship','iron']},
+ Lancaster:{x:318,y:180,s:['port','cotton|port']},
+ Fleetwood:{x:214,y:262,s:['port']},
+ Blackpool:{x:206,y:366,s:[],g:2},
+ Preston:{x:330,y:342,s:['cotton|port','iron','port']},
+ Southport:{x:212,y:456,s:[],g:2},
+ Blackburn:{x:466,y:356,s:['cotton|coal','cotton|coal','iron']},
+ Burnley:{x:566,y:282,s:['cotton|coal','cotton|coal']},
+ Colne:{x:668,y:262,s:['cotton','cotton']},
+ Yorkshire:{x:742,y:346,s:[],a:1,g:2,ext:1},
+ Wigan:{x:334,y:494,s:['coal','coal']},
+ Bolton:{x:446,y:500,s:['cotton|coal','cotton|coal','iron']},
+ Bury:{x:566,y:438,s:['cotton|coal','cotton|coal']},
+ Rochdale:{x:692,y:450,s:['cotton|coal','cotton|coal','iron']},
+ Oldham:{x:682,y:566,s:['cotton|coal','cotton|coal']},
+ Manchester:{x:548,y:600,s:['cotton|coal','cotton|coal','cotton|coal','iron']},
+ 'Warrington & Runcorn':{x:388,y:628,s:['port','cotton|coal']},
+ Liverpool:{x:226,y:572,s:['port','port','ship','port']},
+ Birkenhead:{x:120,y:640,s:['ship']},
+ 'Ellesmere Port':{x:286,y:712,s:['port']},
+ Northwich:{x:414,y:748,s:[],g:2},
+ Stockport:{x:640,y:722,s:['cotton','cotton']},
+ Macclesfield:{x:562,y:806,s:['cotton','cotton']},
+ 'The Midlands':{x:420,y:870,s:[],a:1,g:2,ext:1}
+};
+// Routes and canal/rail markings follow the published board
+const LINKS=[['Scotland','Lancaster','r'],['Barrow-in-Furness','Lancaster','r'],['Lancaster','Preston','b'],['Fleetwood','Preston','b'],['Blackpool','Preston','r'],['Preston','Southport','r'],['Preston','Blackburn','r'],['Preston','Wigan','b'],['Southport','Wigan','r'],['Southport','Liverpool','r'],['Liverpool','Wigan','b'],['Liverpool','Warrington & Runcorn','r'],['Birkenhead','Ellesmere Port','r'],['Liverpool','Ellesmere Port','c'],['Ellesmere Port','Warrington & Runcorn','b'],['Ellesmere Port','Northwich','b'],['Northwich','The Midlands','b'],['The Midlands','Macclesfield','b'],['Macclesfield','Stockport','b'],['Stockport','Manchester','b'],['Manchester','Warrington & Runcorn','b'],['Manchester','Bolton','b'],['Manchester','Bury','b'],['Manchester','Oldham','b'],['Oldham','Rochdale','b'],['Rochdale','Bury','r'],['Rochdale','Yorkshire','b'],['Yorkshire','Colne','b'],['Colne','Burnley','b'],['Burnley','Bury','r'],['Burnley','Blackburn','b'],['Blackburn','Bolton','r'],['Blackburn','Wigan','b'],['Wigan','Bolton','r'],['Wigan','Warrington & Runcorn','b'],['Bolton','Bury','b']];
+const REGIONS={Blue:{c:'#2b5196',t:['Barrow-in-Furness','Lancaster','Fleetwood','Blackburn']},Teal:{c:'#2f7d7a',t:['Burnley','Colne']},
+ Gold:{c:'#8f6420',t:['Preston','Wigan','Bolton']},Purple:{c:'#634c80',t:['Bury','Rochdale','Oldham','Manchester','Stockport','Macclesfield']},Red:{c:'#8c3434',t:['Liverpool','Birkenhead','Warrington & Runcorn','Ellesmere Port']}};
+const RCOL={};for(const r of Object.values(REGIONS))for(const t of r.t)RCOL[t]=r.c;
+const VIRTUAL=['Liverpool','Birkenhead']; // counts only for building with an industry card
+const CARDS={Liverpool:4,Manchester:4,Lancaster:3,Preston:3,'Barrow-in-Furness':2,Birkenhead:2,Blackburn:2,Bolton:2,Burnley:2,Colne:2,Macclesfield:2,Oldham:2,Rochdale:2,Stockport:2,'Warrington & Runcorn':2,Wigan:2,Bury:1,'Ellesmere Port':1,Fleetwood:1};
+const ICARDS={cotton:8,port:6,coal:5,iron:3,ship:3};
+const NC=12,NI=10,COALP=[1,1,1,1,2,2,2,3,3,3,4,4],IRONP=[1,1,1,2,2,3,3,4,4,5]; // APPROX prices; empty market = £5
+const DCM_TRACK=[3,3,3,2,2,2,1,1,1,0,0]; // APPROX income spaces beside each space; index 11 = X
+const DCM_TILES=[0,-1,-1,-1,-2,-2,-2,-3,-3,-4]; // APPROX 4-player tile mix
+const SAVE='coalcotton_v5';
+let S=null,ui={mode:null,opts:[],pending:null,town:null,picked:[]},all=null,timer=null;
+
+/* ---------- helpers ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cur=()=>S.order[S.turnIdx];
+const def=t=>TILES[t.type][t.li];
+const tileById=id=>S.tiles.find(t=>t.id===id);
+const curLv=(p,type)=>p.tiles[type].findIndex(n=>n>0);
+const cardKey=c=>c.kind==='town'?'t:'+c.town:'i:'+c.type;
+const cardName=c=>c.kind==='town'?c.town:TNAME[c.type];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lvl=pos=>pos<=10?pos-10:pos<=30?Math.ceil((pos-10)/2):pos<=60?10+Math.ceil((pos-30)/3):20+Math.ceil((pos-60)/4);
+const topPos=L=>L<=0?L+10:L<=10?10+2*L:L<=20?30+3*(L-10):60+4*(L-20);
+function setProg(p,v){p.prog=Math.max(0,Math.min(99,v));p.income=lvl(p.prog)}
+const loanOpen=()=>!(S.era===2&&S.round>=5);
+function log(m,pi){m=m.replace(/\bYou's\b/g,'Your').replace(/\bYou (builds|takes|sells|develops|passes|overbuilds|scores|ships|is)\b/g,(x,v)=>'You '+({is:'are',passes:'pass'}[v]||v.slice(0,-1)));S.log.unshift({m,c:pi===undefined?'#888':S.players[pi].color});if(S.log.length>140)S.log.length=140}
+function priceBuy(m,c){return m==='coal'?(c>0?COALP[NC-c]:5):(c>0?IRONP[NI-c]:5)}
+function priceSell(m,c){const N=m==='coal'?NC:NI,P=m==='coal'?COALP:IRONP;return c<N?P[N-c-1]:null}
+function marketCost(m,k){let c=S[m],t=0;for(let i=0;i<k;i++){t+=priceBuy(m,c);if(c>0)c--}return t}
+function reach(starts){ // distance in link segments; links into a non-build location count double
+ const adj={};for(const t in TOWNS)adj[t]=[];
+ for(const l of S.links){const[a,b]=LINKS[l.i];adj[a].push(b);adj[b].push(a)}
+ const d={};for(const s of starts)d[s]=0;let changed=true;
+ while(changed){changed=false;for(const u in d)for(const v of adj[u]){const w=d[u]+(TOWNS[v].g?2:1);if(d[v]===undefined||w<d[v]){d[v]=w;changed=true}}}
+ return d}
+const hasAccess=d=>Object.keys(d).some(t=>TOWNS[t].a||S.tiles.some(x=>x.type==='port'&&x.town===t));
+function network(pi,forBuild){const n=new Set();for(const t of S.tiles)if(t.owner===pi)n.add(t.town);for(const l of S.links)if(l.owner===pi){n.add(LINKS[l.i][0]);n.add(LINKS[l.i][1])}
+ if(forBuild&&n.has(VIRTUAL[0]))n.add(VIRTUAL[1]);if(forBuild&&n.has(VIRTUAL[1]))n.add(VIRTUAL[0]);return n}
+const onBoard=pi=>S.tiles.some(t=>t.owner===pi)||S.links.some(l=>l.owner===pi);
+function planCoal(starts,need){
+ const d=reach(starts),takes=[];
+ const src=S.tiles.filter(t=>t.type==='coal'&&t.cubes>0&&d[t.town]!==undefined).sort((a,b)=>d[a.town]-d[b.town]);
+ for(const s of src){if(!need)break;const k=Math.min(s.cubes,need);takes.push([s.id,k]);need-=k}
+ if(need>0){if(!hasAccess(d))return null;return{takes,market:need,cost:marketCost('coal',need)}}
+ return{takes,market:0,cost:0}}
+function planIron(need){
+ const takes=[];for(const s of S.tiles.filter(t=>t.type==='iron'&&t.cubes>0)){if(!need)break;const k=Math.min(s.cubes,need);takes.push([s.id,k]);need-=k}
+ return{takes,market:need,cost:need?marketCost('iron',need):0}}
+const NOPLAN={takes:[],market:0,cost:0};
+function applyPlan(m,pl){
+ for(const[id,k]of pl.takes){const t=tileById(id);if(!t)continue;t.cubes-=k;if(t.cubes<=0&&!t.flipped)flip(t)}
+ for(let i=0;i<pl.market;i++)S[m]=Math.max(0,S[m]-1)}
+function flip(t,bonusMsg=''){t.flipped=true;(S.recent=S.recent||[]).push(t.id);const d=def(t),p=S.players[t.owner];const before=p.income;setProg(p,p.prog+d.inc);
+ log(`${p.name}'s ${TNAME[t.type]} ${RM[d.l]} in ${t.town} flips (income ${before} → ${p.income}).${bonusMsg}`,t.owner)}
+function linkVal(town){if(TOWNS[town].g)return TOWNS[town].g;return S.tiles.filter(t=>t.town===town&&t.flipped).length}
+function unflippedVal(town){return S.tiles.filter(t=>t.town===town&&!t.flipped).length}
+const noCubes=type=>S[type]===0&&!S.tiles.some(t=>t.type===type&&t.cubes>0);
+
+/* ---------- legal actions ---------- */
+function buildFor(pi,town,type,ci,dbl,card){
+ const p=S.players[pi],T=TOWNS[town],out=[];
+ const li=curLv(p,type);if(li<0)return out;const d=TILES[type][li];
+ if(d.nb||(d.e1&&S.era===2)||(d.e2&&S.era===1))return out;
+ const mine=S.tiles.filter(t=>t.owner===pi&&t.town===town);
+ const cp=d.coal?planCoal([town],d.coal):NOPLAN;if(!cp)return out;
+ const ip=d.iron?planIron(d.iron):NOPLAN;
+ const total=d.cost+cp.cost+ip.cost;if(total>p.money)return out;
+ const res=[d.coal?'coal':'',d.iron?'iron':''].filter(Boolean).join(' + ');
+ const tag=`${TNAME[type]} ${RM[d.l]}${d.e1?' (canal era only)':d.e2?' (rail era only)':''}`;
+ const via=dbl?' · double-action build (2 cards)':` · card: ${cardName(card)}`;
+ const free=T.s.map((s,i)=>[s,i]).filter(([s,i])=>s.split('|').includes(type)&&!S.tiles.some(t=>t.town===town&&t.slot===i));
+ free.sort((a,b)=>(a[0].includes('|')?1:0)-(b[0].includes('|')?1:0)); // spaces showing only this icon first
+ if(free.length&&!(S.era===1&&mine.length))out.push({act:'build',ci,dbl,type,li,town,slot:free[0][1],cp,ip,total,label:`${tag} in ${town} — £${total}${res?' + '+res:''}${via}`});
+ for(const t of S.tiles.filter(t=>t.town===town&&t.type===type&&def(t).l<d.l)){
+  const own=t.owner===pi;if(!own&&!((type==='coal'||type==='iron')&&noCubes(type)))continue;
+  if(S.era===1&&mine.length&&!(own&&mine.length===1))continue;
+  out.push({act:'build',ci,dbl,type,li,town,slot:t.slot,over:t.id,cp,ip,total,label:`Overbuild ${own?'your':S.players[t.owner].name+"'s"} ${TNAME[type]} ${RM[def(t).l]} with ${tag} in ${town} — £${total}${via}`})}
+ return out}
+function buildOptions(pi){
+ const p=S.players[pi],net=network(pi,true),anywhere=!onBoard(pi),out=[],seen=new Set(),have=new Set();
+ p.hand.forEach((card,ci)=>{
+  const key=cardKey(card);if(seen.has(key))return;seen.add(key);
+  for(const town in TOWNS){const T=TOWNS[town];if(!T.s.length)continue;
+   if(card.kind==='town'&&card.town!==town)continue;
+   if(card.kind==='ind'&&!anywhere&&!net.has(town))continue;
+   for(const type of TYPES){if(card.kind==='ind'&&card.type!==type)continue;
+    for(const o of buildFor(pi,town,type,ci,false,card)){const k=town+type+(o.over||'');if(have.has(k))continue;have.add(k);out.push(o)}}}});
+ if(S.actionsLeft>=2&&p.hand.length>=2)for(const town in TOWNS){if(!TOWNS[town].s.length)continue;for(const type of TYPES)
+  for(const o of buildFor(pi,town,type,undefined,true)){const k=town+type+(o.over||'');if(!have.has(k)){have.add(k);out.push(o)}}}
+ return out}
+function linkOptions(pi,extraNet){
+ const p=S.players[pi],net=extraNet||network(pi),out=[];
+ LINKS.forEach(([a,b,e],i)=>{
+  if(S.links.some(l=>l.i===i))return;if(e==='c'&&S.era===2)return;if(e==='r'&&S.era===1)return;
+  if(onBoard(pi)&&!net.has(a)&&!net.has(b))return;
+  let cp=NOPLAN,total=3;if(S.era===2){cp=planCoal([a,b],1);if(!cp)return;total=5+cp.cost}
+  if(total>p.money)return;
+  out.push({act:'link',i,cp,total,label:`${S.era===1?'Canal':'Rail'} ${a} – ${b} — £${total}${cp.market?' (coal from market)':''}`})});
+ return out}
+function secondRail(pi,first){ // options for the 2nd rail of a double-rail action (total £15 + 2 coal)
+ const p=S.players[pi];S.links.push({i:first.i,owner:pi});
+ const saved=S.tiles.map(t=>t.cubes),sc=S.coal;for(const[id,k]of first.cp.takes)tileById(id).cubes-=k;S.coal=Math.max(0,S.coal-first.cp.market); // simulate the first rail's coal
+ const o=linkOptions(pi).filter(x=>{const c2=x.cp.cost;return 15+first.cp.cost+c2<=p.money}).map(x=>({act:'link2',i:first.i,i2:x.i,total:15+first.cp.cost+x.cp.cost,label:`Double rail: ${LINKS[first.i][0]} – ${LINKS[first.i][1]} + ${LINKS[x.i][0]} – ${LINKS[x.i][1]} — £${15+first.cp.cost+x.cp.cost}`}));
+ S.tiles.forEach((t,j)=>t.cubes=saved[j]);S.coal=sc;S.links.pop();return o}
+function millsSellable(pi){return S.tiles.filter(t=>t.owner===pi&&t.type==='cotton'&&!t.flipped)}
+function portFor(m,used){const d=reach([m.town]);return S.tiles.filter(t=>t.type==='port'&&!t.flipped&&!used.has(t.id)&&d[t.town]!==undefined).sort((x,y)=>d[x.town]-d[y.town])[0]}
+function sellOptions(pi){
+ const out=[],ms=millsSellable(pi),used=new Set();let np=0,nd=0;
+ for(const m of ms){const pt=portFor(m,used);if(pt){used.add(pt.id);np++}else if(S.dcm.pos<11&&hasAccess(reach([m.town])))nd++}
+ if(np)out.push({act:'sell',dist:false,total:0,label:`Sell cotton through ports (${np} mill${np>1?'s':''})`});
+ if(nd)out.push({act:'sell',dist:true,total:0,label:`Sell through ports, then the distant cotton market for ${nd} more mill${nd>1?'s':''} (risky)`});
+ return out}
+function devOptions(pi){
+ const p=S.players[pi],out=[],av=TYPES.filter(t=>curLv(p,t)>=0),cnt=t=>p.tiles[t].reduce((a,b)=>a+b,0);
+ const combos=av.map(t=>[t]);
+ for(let i=0;i<av.length;i++)for(let j=i;j<av.length;j++){if(i===j&&cnt(av[i])<2)continue;combos.push([av[i],av[j]])}
+ for(const types of combos){const ip=planIron(types.length);if(ip.cost>p.money)continue;
+  out.push({act:'develop',types,ip,total:ip.cost,label:`Develop: remove ${types.map(t=>TNAME[t]+' '+RM[TILES[t][curLv(p,t)].l]).join(' + ')} — £${ip.cost}`})}
+ return out}
+function loanOptions(pi){const p=S.players[pi],o=[];if(!loanOpen())return o;
+ for(const k of [1,2,3])if(p.income-k>=-10)o.push({act:'loan',k,total:0,label:`Take a £${k*10} loan (income level ${p.income} → ${p.income-k})`});return o}
+function allOptions(pi){const r={build:buildOptions(pi),link:linkOptions(pi),sell:sellOptions(pi),develop:devOptions(pi),loan:loanOptions(pi),pass:[{act:'pass',total:0,label:'Pass (discard a card)'}]};
+ r.rail2=S.era===2&&S.actionsLeft>=1?r.link.filter(o=>o.total+10<=S.players[pi].money&&secondRail(pi,o).length).map(o=>({...o,act:'rail2first',label:o.label.replace(/ — £\d+.*/,'')+' (first of two)'})):[];
+ return r}
+
+/* ---------- execute ---------- */
+function resDesc(m,pl,pi){const parts=[];
+ for(const[id,k]of pl.takes){const t=tileById(id);if(!t)continue;const who=t.owner===pi?(S.players[pi].name==='You'?'your own':'their own'):S.players[t.owner].name+"'s";parts.push(`${k} ${m} free from ${who} ${m==='coal'?'mine':'iron works'} in ${t.town}`)}
+ if(pl.market)parts.push(`${pl.market} ${m} from the market for £${pl.cost}`);return parts}
+function placeLink(pi,i,plan){applyPlan('coal',plan);S.links.push({i,owner:pi});S.recent.push('L'+i)}
+function execute(pi,o,cis){
+ S.recent=[];
+ const p=S.players[pi];p.money-=o.total;p.spent+=o.total;
+ if(o.act==='build'){
+  const rdesc=[...resDesc('coal',o.cp,pi),...resDesc('iron',o.ip,pi)];
+  applyPlan('coal',o.cp);applyPlan('iron',o.ip);
+  if(o.over){const old=tileById(o.over);S.tiles=S.tiles.filter(t=>t.id!==o.over);log(`${p.name} overbuilds ${old.owner===pi?'their own':S.players[old.owner].name+"'s"} ${TNAME[old.type]} in ${o.town}.`,pi)}
+  const d=TILES[o.type][o.li];p.tiles[o.type][o.li]--;
+  const t={id:S.nextId++,owner:pi,type:o.type,li:o.li,town:o.town,slot:o.slot,cubes:d.out||0,flipped:false};S.tiles.push(t);S.recent.push(t.id);
+  log(`${p.name} builds ${TNAME[o.type]} ${RM[d.l]} in ${o.town}${o.dbl?' (double-action build)':''} for £${o.total}: £${d.cost} tile${rdesc.length?'; '+rdesc.join('; '):''}.`,pi);
+  if(o.type==='coal'||o.type==='iron'){
+   const m=o.type,N=m==='coal'?NC:NI;let earned=0,sold=0;
+   if(m==='iron'||hasAccess(reach([o.town])))while(t.cubes>0&&S[m]<N){earned+=priceSell(m,S[m]);S[m]++;t.cubes--;sold++}
+   if(sold){p.money+=earned;log(`${p.name} sells ${sold} ${m} to the market for £${earned}.`,pi)}
+   if(t.cubes===0)flip(t)}
+  if(o.type==='ship')flip(t);
+ }else if(o.act==='link'){const rd=resDesc('coal',o.cp,pi);placeLink(pi,o.i,o.cp);log(`${p.name} builds a ${S.era===1?'canal':'rail'} ${LINKS[o.i][0]} – ${LINKS[o.i][1]} for £${o.total}${S.era===1?'':`: £5 rail; ${rd.join('; ')}`}.`,pi)}
+ else if(o.act==='link2'){
+  p.money+=o.total;p.spent-=o.total; // charge the real cost as each rail is laid
+  const c1=planCoal(LINKS[o.i].slice(0,2),1),d1=resDesc('coal',c1,pi);placeLink(pi,o.i,c1);const c2=planCoal(LINKS[o.i2].slice(0,2),1),d2=c2?resDesc('coal',c2,pi):[];
+  const real=c2?15+c1.cost+c2.cost:5+c1.cost;
+  if(c2&&real<=p.money){placeLink(pi,o.i2,c2);log(`${p.name} builds two rails, ${LINKS[o.i][0]} – ${LINKS[o.i][1]} and ${LINKS[o.i2][0]} – ${LINKS[o.i2][1]}, for £${real}: £15 for both; ${[...d1,...d2].join('; ')}.`,pi);p.money-=real;p.spent+=real}
+  else{p.money-=5+c1.cost;p.spent+=5+c1.cost;log(`${p.name} builds a rail ${LINKS[o.i][0]} – ${LINKS[o.i][1]} for £${5+c1.cost}: £5 rail; ${d1.join('; ')} (the second rail could not be supplied).`,pi)}
+ }else if(o.act==='sell'){
+  const used=new Set();
+  for(const m of millsSellable(pi)){
+   const pt=portFor(m,used);
+   if(pt){used.add(pt.id);log(`${p.name} sells cotton from ${m.town} through ${pt.owner===pi?'their':S.players[pt.owner].name+"'s"} port in ${pt.town}.`,pi);flip(pt);flip(m);continue}
+   if(!o.dist||S.dcm.pos>=11||!hasAccess(reach([m.town])))continue;
+   if(!S.dcm.tiles.length){S.dcm.tiles=shuffle(S.dcm.disc);S.dcm.disc=[]}
+   const v=S.dcm.tiles.pop();S.dcm.disc.push(v);S.dcm.pos=Math.min(11,S.dcm.pos-v);
+   if(S.dcm.pos>=11){log(`Distant cotton market: drew ${v}. The market collapses — ${p.name}'s sale from ${m.town} fails.`,pi);break}
+   const bonus=DCM_TRACK[S.dcm.pos];setProg(p,p.prog+bonus);
+   log(`Distant cotton market: drew ${v}; ${p.name} gains ${bonus} income space${bonus===1?'':'s'}.`,pi);flip(m)}
+ }else if(o.act==='develop'){
+  const id=resDesc('iron',o.ip,pi);applyPlan('iron',o.ip);for(const ty of o.types){const li=curLv(p,ty);if(li>=0)p.tiles[ty][li]--}
+  log(`${p.name} develops ${o.types.map(t=>TNAME[t]).join(' and ')} for £${o.total}: ${id.join('; ')}.`,pi);
+ }else if(o.act==='loan'){const L=p.income-o.k;p.money+=10*o.k;setProg(p,topPos(L));log(`${p.name} takes a £${10*o.k} loan (income level now ${p.income}).`,pi)}
+ else log(`${p.name} passes.`,pi);
+ [...cis].sort((a,b)=>b-a).forEach(ci=>p.hand.splice(ci,1));
+}
+
+/* ---------- flow ---------- */
+function makeDeck(size){
+ const base=[];for(const[t,n]of Object.entries(CARDS))for(let i=0;i<n;i++)base.push({kind:'town',town:t});
+ for(const[ty,n]of Object.entries(ICARDS))for(let i=0;i<n;i++)base.push({kind:'ind',type:ty});
+ return shuffle(base).slice(0,size)}
+function refill(p){while(p.hand.length<8&&S.deck.length)p.hand.push(S.deck.pop())}
+function newGame(){
+ clearTimeout(timer);
+ const mk=(name,color,bot,style)=>({name,color,bot,style,money:30,prog:10,income:0,vp:0,spent:0,hand:[],tiles:Object.fromEntries(TYPES.map(t=>[t,TILES[t].map(d=>d.n)]))});
+ S={era:1,round:1,order:shuffle([0,1,2,3]),turnIdx:0,actionsLeft:1,tiles:[],links:[],coal:NC,iron:NI,dcm:{pos:0,tiles:shuffle([...DCM_TILES]),disc:[]},deck:makeDeck(60),log:[],over:false,nextId:1,
+  players:[mk('You','#c8372d',false,{}),mk('Ada','#2f6fc0',true,{cotton:1,port:.8}),mk('Brook','#2a8a52',true,{coal:1,iron:1}),mk('Cole','#c08a12',true,{link:1,ship:1,port:.3})]};
+ S.players.forEach(refill);
+ log('The canal era begins. Round 1: one action each.');
+ ui={mode:null,opts:[],pending:null,town:null,picked:[]};startTurn()}
+function startTurn(){
+ if(S.over){render();return}
+ const pi=cur(),p=S.players[pi];
+ S.actionsLeft=(S.era===1&&S.round===1)?1:2;
+ if(!p.hand.length){endTurn();return}
+ if(!p.bot){S.awaitEnd=false;U.start=JSON.stringify(S);U.hist=[]}
+ save();render();if(p.bot)timer=setTimeout(botStep,750)}
+function act(pi,o,cis){
+ if(!Array.isArray(cis))cis=[cis];
+ const human=!S.players[pi].bot;if(human)U.hist.push(JSON.stringify(S));
+ execute(pi,o,cis);S.actionsLeft-=o.dbl?2:1;
+ ui={mode:null,opts:[],pending:null,town:null,picked:[]};
+ if(human&&(S.actionsLeft<=0||!S.players[pi].hand.length)){S.awaitEnd=true;save();render();return} // let the player review, undo or end the turn
+ if(S.actionsLeft<=0||!S.players[pi].hand.length)endTurn();
+ else{save();render();if(S.players[pi].bot)timer=setTimeout(botStep,750)}}
+function endTurn(){S.awaitEnd=false;U.hist=[];U.start=null;refill(S.players[cur()]);S.turnIdx++;if(S.turnIdx>=4)endRound();else startTurn()}
+function payIncome(p,pi){
+ p.money+=p.income;if(p.money>=0)return;
+ const mine=S.tiles.filter(t=>t.owner===pi).sort((a,b)=>def(a).cost-def(b).cost);
+ while(p.money<0&&mine.length){const t=mine.shift();S.tiles=S.tiles.filter(x=>x!==t);const g=Math.floor(def(t).cost/2);p.money+=g;log(`${p.name} sells off their ${TNAME[t.type]} in ${t.town} for £${g} to pay negative income.`,pi)}
+ if(p.money<0){p.vp+=p.money;log(`${p.name} is £${-p.money} short and loses ${-p.money} VP.`,pi);p.money=0}}
+function endRound(){
+ const last=S.era===2&&S.round===8;
+ if(!last)S.players.forEach(payIncome);
+ S.order=[...S.order].sort((a,b)=>S.players[a].spent-S.players[b].spent);
+ S.players.forEach(p=>p.spent=0);S.round++;S.turnIdx=0;
+ if(S.round>8){endEra();return}
+ log(`Round ${S.round} begins. Turn order: ${S.order.map(i=>S.players[i].name.split(' ')[0]).join(', ')}.${S.era===2&&S.round===5?' Loans are now closed.':''}`);startTurn()}
+function endEra(){
+ const gain=[0,0,0,0];
+ for(const l of S.links){const[a,b]=LINKS[l.i];gain[l.owner]+=linkVal(a)+linkVal(b)}
+ const lk=[...gain];
+ for(const t of S.tiles)if(t.flipped)gain[t.owner]+=def(t).vp;
+ S.players.forEach((p,i)=>{p.vp+=gain[i];log(`${S.era===1?'Canal':'Rail'}-era scoring: ${p.name} +${gain[i]} VP (${lk[i]} from links).`,i)});
+ if(S.era===1){
+  S.links=[];S.tiles=S.tiles.filter(t=>def(t).l!==1);
+  S.dcm={pos:0,tiles:shuffle([...DCM_TILES]),disc:[]};
+  S.era=2;S.round=1;S.turnIdx=0;S.deck=makeDeck(64);S.players.forEach(refill);
+  log('The rail era begins. Canals and level I tiles are gone; level II+ tiles stay. The distant cotton market is reset.');startTurn()}
+ else{S.players.forEach((p,i)=>{const b=Math.floor(p.money/10);p.vp+=b;if(b)log(`${p.name} scores ${b} VP for £${p.money} cash.`,i)});
+  S.over=true;log('Game over.');save();render()}}
+function ranking(){return[...S.players].sort((a,b)=>b.vp-a.vp||b.income-a.income||b.money-a.money)}
+let bootBanner=false;
+const U={hist:[],start:null}; // undo history for the human's current turn
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));localStorage.setItem(SAVE+'_undo',JSON.stringify(U))}catch(e){}}
+const ROLE=/ · (cotton|coal & iron|rails & ships)/g;
+function tidyNames(){S.players.forEach(p=>p.name=p.name.replace(ROLE,''));S.log.forEach(l=>l.m=l.m.replace(ROLE,''))}
+function restore(json){S=JSON.parse(json);tidyNames();S.awaitEnd=false;all=null;ui={mode:null,opts:[],pending:null,town:null,picked:[]};save();render()}
+function undo(){if(U.hist.length)restore(U.hist.pop())}
+function restartTurn(){if(U.start){U.hist=[];restore(U.start)}}
+function load(){try{const s=localStorage.getItem(SAVE);return s?JSON.parse(s):null}catch(e){return null}}
+
+/* ---------- bots ---------- */
+function score(pi,o){const base=score0(pi,o),p=S.players[pi];if(p.income<0&&o.total&&p.money-o.total< -p.income*(9-S.round))return base-4;return base}
+function score0(pi,o){
+ const p=S.players[pi],st=p.style,rEra=8-S.round,rem=S.era===1?rEra+8:rEra,more=S.actionsLeft>1;
+ const mult=d=>(S.era===1&&d.l>=2)?1.8:1;
+ if(o.act==='build'){
+  const d=TILES[o.type][o.li];let fl=0,cash=0;
+  if(o.type==='ship')fl=1;
+  else if(o.type==='coal'||o.type==='iron'){const m=o.type,N=m==='coal'?NC:NI;let c=S[m],left=d.out;
+   if(m==='iron'||hasAccess(reach([o.town])))while(left>0&&c<N){cash+=priceSell(m,c);c++;left--}
+   const conn=m==='iron'||hasAccess(reach([o.town]));fl=left===0?1:!conn?(rEra>=3?.35:.1):rEra>=3?.7:rEra>=1?.45:.1}
+  else if(o.type==='cotton'){const dd=reach([o.town]);const port=S.tiles.some(t=>t.type==='port'&&!t.flipped&&dd[t.town]!==undefined),dm=S.dcm.pos<11&&hasAccess(dd);
+   const m2=more&&!o.dbl;fl=port?(m2?.95:rEra>=1?.7:.03):dm?(m2?.5:rEra>=1?.45:.03):(rEra>=2?.3:.03)}
+  else{const dd=reach([o.town]);const ms=S.tiles.filter(t=>t.type==='cotton'&&!t.flipped&&dd[t.town]!==undefined);
+   fl=ms.some(m=>m.owner===pi)&&more?.9:ms.length?(rEra>=1?.6:.05):(rEra>=2?.3:.03);
+   if(!hasAccess(dd))cash+=4}
+  let v=fl*(d.vp*mult(d)+d.inc*rem*.12+1.5+(st[o.type]||0)*2.5)+cash*.5-o.total*.3;
+  if(o.over){const old=tileById(o.over);if(old.owner===pi)v-=old.flipped?def(old).vp*1.2:2}
+  if(o.dbl)v-=4;return v}
+ if(o.act==='link'||o.act==='rail2first'){const[a,b]=LINKS[o.i];return(linkVal(a)+linkVal(b))*1.1+(unflippedVal(a)+unflippedVal(b))*.5+(rEra>=2?1.5:0)-o.total*.25+(st.link||0)*2-(S.era===1&&S.round<=2?1:0)}
+ if(o.act==='link2'){let v=0;for(const i of[o.i,o.i2]){const[a,b]=LINKS[i];v+=(linkVal(a)+linkVal(b))*1.1+(unflippedVal(a)+unflippedVal(b))*.5}return v+(rEra>=2?2:0)-o.total*.25+(st.link||0)*3-1}
+ if(o.act==='sell'){let v=0;const used=new Set();for(const m of millsSellable(pi)){const pt=portFor(m,used),d=def(m);if(pt){used.add(pt.id);v+=d.vp*mult(d)+d.inc*rem*.12+2}else if(o.dist&&hasAccess(reach([m.town])))v+=.55*(d.vp*mult(d)+d.inc*rem*.12)}return v+(o.dist?0:.5)}
+ if(o.act==='develop'){let v=-1.5;for(const ty of o.types){const li=curLv(p,ty),d=TILES[ty][li];if(!d)continue;
+  if(d.nb)v+=(st.ship||0)*3;else if(d.e1&&(S.era===2||S.round>=6))v+=1.5+(st[ty]||0)*2;else if(d.e1)v+=(st[ty]||0)*1;else v-=2.5}
+  return v-o.total*.3-(S.era===2&&rEra<=1?3:0)}
+ if(o.act==='loan'){const after=p.income-o.k;if(after<-1&&!(S.era===1&&S.round<=2&&after>=-3))return-6;if(p.money<15&&rEra>=2)return 2.5+o.k*.5;if(S.era===2&&(S.round===3||S.round===4)&&p.money<20&&after>=1)return 1.5+o.k*.3;return-4}
+ return-4}
+function botStep(){
+ if(S.over)return;const pi=cur(),p=S.players[pi];if(!p.bot)return;
+ const A=allOptions(pi);let opts=[...A.build,...A.link,...A.sell,...A.develop,...A.loan,...A.pass];
+ if(A.rail2.length){const firsts=[...A.rail2].sort((x,y)=>score(pi,y)-score(pi,x)).slice(0,3);for(const f of firsts)opts=opts.concat(secondRail(pi,f))}
+ let best=null,bs=-1e9;for(const o of opts){const s=score(pi,o)+Math.random()*1.2;if(s>bs){bs=s;best=o}}
+ const use=p.hand.map(c=>A.build.filter(b=>b.ci!==undefined&&cardKey(p.hand[b.ci])===cardKey(c)).length);
+ const order=p.hand.map((c,i)=>i).sort((a,b)=>use[a]-use[b]);
+ let cis=best.ci!==undefined?[best.ci]:best.dbl?order.slice(0,2):[order[0]];
+ act(pi,best,cis)}
+
+/* ---------- render ---------- */
+const icon=(t,c='currentColor',x,y,s)=>x===undefined?`<svg class="ic" style="color:${c}"><use href="#i-${t}"/></svg>`:`<use href="#i-${t}" x="${x}" y="${y}" width="${s}" height="${s}" style="color:${c}"/>`;
+function line(A,B,col,w,dash,extra=''){return`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${col}" stroke-width="${w}" stroke-linecap="${dash?'butt':'round'}"${dash?` stroke-dasharray="${dash}"`:''}${extra}/>`}
+function renderMap(){
+ const rec=new Set(S.recent||[]);
+ let h=`<defs><pattern id="wv" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8q10-6 20 0t20 0" fill="none" stroke="#2a4a5e" stroke-width="1.4"/></pattern>
+ <pattern id="ld" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#4a4433"/><circle cx="15" cy="16" r="1.2" fill="#3f3a2c"/></pattern>
+ <radialGradient id="lg" cx="45%" cy="45%" r="70%"><stop offset="0" stop-color="#3b3a2c"/><stop offset="1" stop-color="#26261d"/></radialGradient></defs>
+ <rect width="820" height="940" fill="#13222d"/><rect width="820" height="940" fill="url(#wv)" opacity=".6"/>
+ <path id="land" d="M262 0L246 120 214 168 186 236 170 318 182 412 176 496 196 532 150 548 102 590 92 662 128 700 190 690 240 760 214 940H820V0z" fill="url(#lg)"/><path d="M262 0L246 120 214 168 186 236 170 318 182 412 176 496 196 532 150 548 102 590 92 662 128 700 190 690 240 760 214 940H820V0z" fill="url(#ld)"/>
+ <path d="M96 40L214 28 222 70 200 136 130 142 86 100z" fill="url(#lg)" stroke="#8a7c58" stroke-width="3"/><path d="M262 0L246 120 214 168 186 236 170 318 182 412 176 496 196 532 150 548 102 590 92 662 128 700 190 690 240 760 214 940" fill="none" stroke="#8a7c58" stroke-width="3"/>`;
+ {const A=TOWNS[VIRTUAL[0]],B=TOWNS[VIRTUAL[1]];h+=line(A,B,'#9aa4b0',2,'1 5')}
+ const lm=['link','rail2','rail2b'].includes(ui.mode)&&!ui.pending,legal=new Set(lm?ui.opts.map(o=>ui.mode==='rail2b'?o.i2:o.i):[]);
+ const firstSel=ui.mode==='rail2b'&&ui.opts[0]?ui.opts[0].i:null;
+ const off=(A,B,d)=>{const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,nx=-dy/L*d,ny=dx/L*d;return[{x:A.x+nx,y:A.y+ny},{x:B.x+nx,y:B.y+ny}]};
+ const rails=(A,B,col,w,g)=>{const[a1,b1]=off(A,B,g),[a2,b2]=off(A,B,-g);return line(a1,b1,col,w,'')+line(a2,b2,col,w,'')};
+ const track=(A,B,tie,rl,op=1)=>`<g opacity="${op}">`+line(A,B,tie,10,'3 7')+rails(A,B,rl,1.6,3)+'</g>';
+ const water=(A,B,bank,wat)=>line(A,B,bank,11,'')+line(A,B,wat,4.5,'');
+ const route=(A,B,e,era=S.era)=>{const canalOk=e!=='r',railOk=e!=='c';let r='';
+  const cOp=era===1?1:.45,rOp=era===2?1:.5;
+  if(railOk){const[a1,b1]=e==='b'?off(A,B,-2.5):[A,B];r+=track(a1,b1,'#5f574a','#d8ccb0',rOp)}
+  if(canalOk){const[a2,b2]=e==='b'?off(A,B,5.5):[A,B];r+=`<g opacity="${cOp}">`+line(a2,b2,'#0b2a3a',5,'')+line(a2,b2,'#5cc4ff',2.6,'')+'</g>'}
+  return r};
+ LINKS.forEach(([a,b,e],i)=>{if(S.links.some(l=>l.i===i))return;const A=TOWNS[a],B=TOWNS[b];
+  if(i===firstSel){h+=line(A,B,'#e8a514',12,'')+line(A,B,'#fff',3,'');return}
+  if(legal.has(i)){h+=line(A,B,'#e8a514',12,'')+(S.era===1?line(A,B,'#7cc8f0',4,''):rails(A,B,'#1a1a1a',1.8,3))+line(A,B,'transparent',30,'',` data-a="linkpick" data-v="${i}" style="cursor:pointer"`);return}
+  h+=route(A,B,e)});
+ for(const l of S.links){const[a,b,e]=LINKS[l.i],A=TOWNS[a],B=TOWNS[b],c=S.players[l.owner].color;
+  let g=line(A,B,'#05070a',17,'')+line(A,B,c,12,'');
+  if(S.era===1)g+=line(A,B,'#bfe9ff',3,'');else g+=line(A,B,'#05070a',12,'3 7')+rails(A,B,'#ffffff',1.8,3.2);
+  h+=`<g${rec.has('L'+l.i)?' class="glow"':''}>${g}</g>`}
+ const bm=ui.mode==='build'&&!ui.pending,bt=new Set(bm?ui.opts.map(o=>o.town):[]);
+ for(const[name,T]of Object.entries(TOWNS)){
+  if(T.ext){const w=name.length*10.2+60;h+=`<rect x="${T.x-w/2}" y="${T.y-17}" width="${w}" height="34" rx="6" fill="#2a2412" stroke="#e8a514" stroke-width="2"/><text x="${T.x-8}" y="${T.y+5}" class="ext">⚓ ${esc(name.toUpperCase())}</text><circle cx="${T.x+w/2-12}" cy="${T.y-5}" r="4" fill="#e8b833"/><circle cx="${T.x+w/2-12}" cy="${T.y+5}" r="4" fill="#e8b833"/>`;continue}
+  if(T.g){h+=`<rect x="${T.x-50}" y="${T.y-14}" width="100" height="28" rx="14" fill="#16191e" stroke="#7a6a4c" stroke-width="1.6"/><text x="${T.x-6}" y="${T.y+4}" class="tn" style="font-size:13.5px">${esc(name)}</text><circle cx="${T.x+34}" cy="${T.y-3}" r="4" fill="#e8b833"/><circle cx="${T.x+34}" cy="${T.y+6}" r="4" fill="#e8b833"/>`;continue}
+  const n=T.s.length,w=n*34-4,x0=T.x-w/2,y0=T.y;
+  if(bt.has(name))h+=`<rect x="${x0-11}" y="${y0-33}" width="${w+22}" height="76" rx="10" fill="#e8a514" opacity="${ui.town===name?.8:.35}"/>`;
+  const bw=Math.max(w+12,(name.length+(T.a?2:0))*7.3+14),bx=T.x-bw/2;
+  h+=`<rect x="${bx}" y="${y0-26}" width="${bw}" height="${n?62:28}" rx="7" fill="#16191e" stroke="${T.a?'#e8a514':'#7a6a4c'}" stroke-width="${T.a?2.2:1.6}"/>`;
+  {const rc=RCOL[name]||'#555';h+=`<path d="M${bx} ${y0-3}V${y0-19}a7 7 0 0 1 7-7H${bx+bw-7}a7 7 0 0 1 7 7V${y0-3}z" fill="${rc}"/><text x="${T.x}" y="${y0-9}" class="tn" style="fill:${onColor(rc)}">${T.a?'⚓ ':''}${esc(name)}</text>`}
+  T.s.forEach((type,si)=>{const x=x0+si*34,y=y0;const t=S.tiles.find(t=>t.town===name&&t.slot===si);
+   if(!t){if(type.includes('|')){const[u,v]=type.split('|');h+=`<rect x="${x}" y="${y}" width="30" height="30" rx="4" fill="#232830" stroke="#f2efe6" stroke-width="2" stroke-dasharray="5 3"/><line x1="${x+28}" y1="${y+2}" x2="${x+2}" y2="${y+28}" stroke="#f2efe6" stroke-width="1.2" opacity=".7"/>`+icon(u,TCOL[u],x+1.5,y+1.5,14)+icon(v,TCOL[v],x+14.5,y+14.5,14)}
+    else h+=`<rect x="${x}" y="${y}" width="30" height="30" rx="4" fill="#232830" stroke="${TCOL[type]}" stroke-width="2" stroke-dasharray="5 3"/>`+icon(type,TCOL[type],x+5,y+5,20)}
+   else{const c=S.players[t.owner].color,d=def(t);
+    h+=`<g${rec.has(t.id)?' class="pop"':''}><rect x="${x}" y="${y}" width="30" height="30" rx="4" fill="${c}" stroke="#05070a" stroke-width="1.5"/>`;
+    const es=d.e1?'#5cc4ff':d.e2?'#d9c9a6':null;
+    if(t.flipped)h+=`<rect x="${x}" y="${y}" width="30" height="30" rx="4" fill="#000" opacity=".45"/>`+icon(t.type,'#fff',x+3,y+2,15)+`<text x="${x+26}" y="${y+12}" class="lv" text-anchor="end" fill="#fff">${RM[d.l]}</text><rect x="${x+2}" y="${y+18}" width="26" height="10" rx="2" fill="#e8a514"/><text x="${x+15}" y="${y+26.5}" class="vp">★${d.vp}</text>`;
+    else{const fg=onColor(c);h+=icon(t.type,fg,x+3,y+2,16)+`<text x="${x+27}" y="${y+12}" class="lv" text-anchor="end" style="fill:${fg}">${RM[d.l]}</text>`;
+     for(let k=0;k<t.cubes;k++)h+=`<rect x="${x+2+(k%6)*4.6}" y="${y+21+(k>5?-5:0)}" width="3.8" height="3.8" fill="${t.type==='coal'?'#111':'#e07a2a'}" stroke="#fff8" stroke-width=".6"/>`}
+    if(es)h+=`<rect x="${x+1}" y="${y+3}" width="3.5" height="24" rx="1.5" fill="${es}" stroke="#05070a" stroke-width=".7"/>`;
+    h+='</g>'}});
+  if(bt.has(name))h+=`<rect x="${x0-11}" y="${y0-33}" width="${w+22}" height="76" fill="transparent" data-a="town" data-v="${esc(name)}" style="cursor:pointer"/>`}
+ const box=n=>{const T=TOWNS[n];if(T.ext){const w=n.length*10.2+60;return[T.x-w/2,T.y-17,w,34]}if(T.g)return[T.x-50,T.y-14,100,28];
+  const k=T.s.length,w=k*34-4,bw=Math.max(w+12,(n.length+(T.a?2:0))*7.3+14);return[T.x-bw/2,T.y-26,bw,62]};
+ const inside=(x,y,[bx,by,bw,bh])=>x>=bx-2&&x<=bx+bw+2&&y>=by-2&&y<=by+bh+2;
+ for(const l of S.links){const[a,b]=LINKS[l.i],A=TOWNS[a],B=TOWNS[b],q=S.players[l.owner],ba=box(a),bb=box(b);
+  let best=[.5,.5],run=null;for(let k=0;k<=60;k++){const t=k/60,x=A.x+(B.x-A.x)*t,y=A.y+(B.y-A.y)*t,vis=!inside(x,y,ba)&&!inside(x,y,bb);
+   if(vis){run=run||[t,t];run[1]=t;if(run[1]-run[0]>=best[1]-best[0])best=[...run]}else run=null}
+  const t=(best[0]+best[1])/2,x=A.x+(B.x-A.x)*t,y=A.y+(B.y-A.y)*t,ini=q.name[0];
+  h+=`<g${rec.has('L'+l.i)?' class="glow"':''}><circle cx="${x}" cy="${y}" r="11" fill="${q.color}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" class="own" style="fill:${onColor(q.color)}">${ini}</text></g>`}
+ // market strip
+ h+=`<rect x="822" y="0" width="188" height="940" fill="#171b21"/><line x1="822" y1="0" x2="822" y2="940" stroke="#2e353f" stroke-width="2"/>`;
+ h+=`<text x="916" y="26" class="mh">${S.era===1?'CANAL ERA':'RAIL ERA'}</text>`;
+ for(let r=1;r<=8;r++){const x=836+(r-1)*21;h+=`<rect x="${x}" y="36" width="18" height="22" rx="3" fill="${r===S.round?'#e8a514':r<S.round?'#3a414b':'#232830'}" stroke="#46505c"/><text x="${x+9}" y="51" class="rn" fill="${r===S.round?'#111':'#bbb'}">${r}</text>`}
+ h+=`<text x="916" y="76" class="sm">deck ${S.deck.length}</text>`;
+ // markets as tables: one row per price, cubes fill from the dearest row down; buyers take the cheapest cube
+ const mtable=(m,N,P,y0,lab,cc)=>{const c=S[m],prices=[...new Set(P)].sort((a,b)=>b-a);
+  let r=`<text x="916" y="${y0}" class="mh">${lab}</text><text x="916" y="${y0+15}" class="sm">${c} of ${N} cubes · next buy £${priceBuy(m,c)}</text>`;
+  prices.forEach((pr,ri)=>{const y=y0+24+ri*30,idx=P.map((v,j)=>v===pr?j:-1).filter(j=>j>=0);
+   r+=`<rect x="832" y="${y}" width="168" height="26" rx="5" fill="${ri%2?'#1c2128':'#20262e'}" stroke="#2e353f"/><text x="852" y="${y+18}" class="rl">£${pr}</text>`;
+   idx.forEach((j,k)=>{const f=j>=N-c,x=880+k*26;r+=`<rect x="${x}" y="${y+5}" width="16" height="16" rx="3" fill="${f?cc:'none'}" stroke="${f?'#fff8':'#4b5562'}" stroke-width="1.5"${f?'':' stroke-dasharray="3 2"'}/>`})});
+  return r+`<text x="916" y="${y0+24+prices.length*30+12}" class="sm">empty market: £5 a cube</text>`};
+ h+=mtable('coal',NC,COALP,100,'COAL MARKET','#d8dbe0');
+ h+=mtable('iron',NI,IRONP,284,'IRON MARKET','#e07a2a');
+ {const y0=500;h+=`<text x="916" y="${y0}" class="mh">DISTANT COTTON</text><text x="916" y="${y0+15}" class="sm">income bonus per sale</text>`;
+  const rows=[[3,[0,1,2]],[2,[3,4,5]],[1,[6,7,8]],[0,[9,10]],['X',[11]]];
+  rows.forEach(([v,ks],ri)=>{const y=y0+24+ri*30;
+   h+=`<rect x="832" y="${y}" width="168" height="26" rx="5" fill="${v==='X'?'#3a1c1c':ri%2?'#1c2128':'#20262e'}" stroke="#2e353f"/><text x="852" y="${y+18}" class="rl">${v==='X'?'X':'+'+v}</text>`;
+   ks.forEach((k,i)=>{const x=888+i*28,on=k===S.dcm.pos,past=k<S.dcm.pos;
+    h+=`<circle cx="${x}" cy="${y+13}" r="${on?10:8}" fill="${on?'#2f63b3':past?'#2a2f37':'none'}" stroke="${on?'#fff':v==='X'?'#c25050':'#4b5562'}" stroke-width="${on?2.5:1.5}"/>`});
+   if(v==='X')h+=`<text x="${888+22}" y="${y+18}" class="sm" style="text-anchor:start">closed</text>`});
+  h+=`<text x="916" y="${y0+24+5*30+14}" class="sm">${S.dcm.tiles.length} market tiles left</text>`}
+ h+=`<style>.tn{font:700 15px system-ui,sans-serif;text-anchor:middle;fill:#efe7d4}.own{font:900 13px system-ui,sans-serif;text-anchor:middle}.ext{font:800 13.5px system-ui,sans-serif;text-anchor:middle;fill:#cfe6f3;letter-spacing:.06em}.lv{font:800 10px system-ui,sans-serif;fill:#fff}.vp{font:800 9.5px system-ui,sans-serif;text-anchor:middle;fill:#111}.mh{font:800 13px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6;letter-spacing:.08em}.sm{font:500 12.5px system-ui,sans-serif;text-anchor:middle;fill:#8e97a3}.rn{font:700 13px system-ui,sans-serif;text-anchor:middle}.rl{font:800 14px system-ui,sans-serif;text-anchor:middle;fill:#e8e3d8}.pr{font:700 12.5px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6}</style>`;
+ document.getElementById('map').innerHTML=h;S.recent=[]}
+const eraBadge=d=>d.e1?`<span class="eb c" title="Canal era only">${icon('canal','#e3f5ff')}canal</span>`:d.e2?`<span class="eb r" title="Rail era only">${icon('rail','#fff4df')}rail</span>`:'';
+function cardHtml(c,i,click){const sel=ui.picked&&ui.picked.includes(i);
+ const rc=c.kind==='town'?RCOL[c.town]:null,bg=rc?` style="background:linear-gradient(${rc} 0 36%,#ece3cf 36%,#d6c8a8)"`:'';
+ const inner=c.kind==='town'?`<div class="ti"${c.town.length>10?' style="font-size:11px;color:'+onColor(rc)+'"':' style="color:'+onColor(rc)+'"'}>${esc(c.town)}</div><div class="ss${TOWNS[c.town].s.length>=3?' many':''}">${TOWNS[c.town].s.map(t=>t.includes('|')?`<span style="display:inline-flex;border:1px solid #0005;border-radius:3px">${t.split('|').map(u=>icon(u,TCOLD[u])).join('')}</span>`:icon(t,TCOLD[t])).join('')}</div><div style="font-weight:500;font-size:10.5px">town</div>`
+  :`<div class="ti">${TNAME[c.type]}</div>${icon(c.type,TCOLD[c.type])}<div style="font-weight:500;font-size:10.5px">your network</div>`;
+ const st=(bg?bg.slice(8,-1):'')+(sel?';outline:3px solid #e8a514;transform:translateY(-4px)':'');
+ return click?`<button class="cardf ${c.kind==='ind'?'ind':''}" data-a="card" data-v="${i}" style="${st}">${inner}</button>`:`<div class="cardf ${c.kind==='ind'?'ind':''}" style="${st}">${inner}</div>`}
+function renderBar(){
+ const pi=cur(),p=S.players[pi],mine=!S.over&&pi===0;let h='';
+ if(S.over){const rk=ranking();h=`<div class="over"><b>${rk[0].bot?esc(rk[0].name)+' wins.':'You win!'}</b><ol>${rk.map(r=>`<li>${esc(r.name)} — ${r.vp} VP</li>`).join('')}</ol><button class="btn" data-a="new">Play again</button></div>`}
+ else if(!mine)h=`<div class="prompt"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p.color}"></span><span class="msg">${esc(p.name)} <i>is taking an action…</i></span></div>`;
+ else if(S.awaitEnd)h=`<div class="prompt"><span class="msg">Turn complete — <i>end your turn, or undo</i></span><button class="btn go" data-a="endturn">End turn</button><button class="btn" data-a="undo">↶ Undo last action</button><button class="btn" data-a="restart">⟲ Restart turn</button></div>`;
+ else{if(!all)all=allOptions(0);
+  if(!ui.mode){const M=[['build','Build'],['link',S.era===1?'Canal':'Rail'],...(S.era===2?[['rail2','Rail ×2']]:[]),['sell','Sell'],['develop','Develop'],['loan','Loan'],['pass','Pass']];
+   h=`<div class="prompt"><span class="msg">You <i>must take an action</i> (${S.actionsLeft} left)</span>${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='pass'||k==='loan'?'':`<small>${all[k].length}</small>`}</button>`).join('')}${U.hist.length?'<button class="btn" data-a="undo">↶ Undo</button><button class="btn" data-a="restart">⟲ Restart turn</button>':''}</div>`}
+  else if(ui.pending)h=`<div class="prompt"><span class="msg">${esc(ui.pending.label)} — <i>${ui.pending.dbl?`tap two cards below to discard (${ui.picked.length}/2)`:'tap a card below to discard'}</i></span><button class="btn" data-a="cancel">Back</button></div>`;
+  else if(ui.mode==='develop'){const me=S.players[0],sel=ui.devSel||[];
+   const key=ts=>[...ts].sort((a,b)=>TYPES.indexOf(a)-TYPES.indexOf(b)).join('+');
+   const find=ts=>ui.opts.find(o=>key(o.types)===key(ts));
+   const lvAfter=t=>{const c=[...me.tiles[t]];for(const x of sel)if(x===t){const i=c.findIndex(n=>n>0);if(i>=0)c[i]--}const i=c.findIndex(n=>n>0);return i<0?null:TILES[t][i].l};
+   const can=t=>sel.length<2&&lvAfter(t)!==null&&!!find([...sel,t]);
+   const one=sel.length===1?find(sel):null;
+   h=`<div class="prompt"><span class="msg">Develop — <i>${sel.length?'tap a second tile, or remove just this one':'tap a tile to remove from your mat'}</i></span><button class="btn" data-a="cancel">Back</button></div>
+   <div class="opts devp">${sel.length?`<div class="hint">Removing: <b>${sel.map(t=>TNAME[t]).join(' + ')}</b></div>`:''}
+   ${TYPES.map(t=>{const l=lvAfter(t);return`<button class="opt" data-a="devpick" data-v="${t}" ${can(t)?'':'disabled'} style="display:flex;align-items:center;gap:10px${can(t)?'':';opacity:.4'}">${icon(t,TCOL[t])}<span>${TNAME[t]} ${l===null?'— none left':RM[l]}</span></button>`}).join('')}
+   ${one?`<button class="btn go" data-a="devone">Remove just this tile — £${one.total} (1 iron)</button>`:''}
+   ${sel.length?'<button class="btn" data-a="devclear">Clear selection</button>':''}
+   <div class="hint">Each tile removed uses 1 iron (free from any iron works, else the market). You can remove 1 or 2 tiles, of the same or different industries.</div></div>`}
+  else{const me=S.players[0],dot=t=>`<span class="rdot" style="background:${RCOL[t]||'#777'}"></span>`;
+   const res=(pl,m)=>!pl||(!pl.takes.length&&!pl.market)?'':pl.market?`<span class="tg">${m} £${pl.cost}</span>`:`<span class="tg ok">${m} free</span>`;
+   const row=(o,i)=>{let main='',tags='';
+    if(o.act==='build'){main=`${dot(o.town)}<b>${esc(o.town)}</b>${ui.btype?'':` · ${TNAME[o.type]} ${RM[TILES[o.type][o.li].l]}`}`;
+     tags=(o.over?'<span class="tg warn">overbuild</span>':'')+(o.dbl?'<span class="tg warn">2 cards</span>':`<span class="tg">card: ${esc(cardName(me.hand[o.ci]))}</span>`)+res(o.cp,'coal')+res(o.ip,'iron')}
+    else if(o.act==='link'||o.act==='rail2first'){const[a,b]=LINKS[o.i];main=`${dot(a)}${esc(a)} – ${dot(b)}${esc(b)}`;tags=res(o.cp,'coal')}
+    else if(o.act==='link2'){const[a,b]=LINKS[o.i2];main=`then ${dot(a)}${esc(a)} – ${dot(b)}${esc(b)}`}
+    else if(o.act==='loan'){main=`<b>£${o.k*10}</b> loan`;tags=`<span class="tg">income ${me.income} → ${me.income-o.k}</span>`}
+    else main=esc(o.label);
+    const price=o.act==='loan'||o.act==='sell'?'':`<span class="pr2">£${o.act==='rail2first'?'…':o.total}</span>`;
+    return`<button class="opt orow" data-a="opt" data-v="${i}"><span class="om">${main}${tags?`<span class="tgs">${tags}</span>`:''}</span>${price}</button>`};
+   let body='',msg='';
+   if(ui.mode==='build'&&!ui.btype&&!ui.town){
+    msg='Build — <i>pick an industry, or tap a highlighted town</i>';
+    body=TYPES.map(t=>{const n=ui.base.filter(o=>o.type===t),li=curLv(me,t),towns=new Set(n.map(o=>o.town)).size;
+     return`<button class="opt orow" data-a="btype" data-v="${t}" ${n.length?'':'disabled'} style="${n.length?'':'opacity:.4'}"><span class="om">${icon(t,TCOL[t])}<b>${TNAME[t]} ${li<0?'':RM[TILES[t][li].l]}</b></span><span class="pr2" style="font-size:14px">${n.length?`${towns} town${towns>1?'s':''}`:'—'}</span></button>`}).join('')}
+   else{
+    let os=ui.opts.map((o,i)=>[o,i]);if(ui.mode==='build'&&ui.town)os=os.filter(([o])=>o.town===ui.town);
+    os.sort((x,y)=>(!!x[0].dbl-!!y[0].dbl)||(!!x[0].over-!!y[0].over)||(x[0].total-y[0].total));
+    msg=ui.mode==='build'?`Build ${ui.btype?TNAME[ui.btype]:''}${ui.town?' in '+esc(ui.town):''} — <i>${ui.town?'pick one':'tap a town on the map, or pick below'}</i>`:ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
+    body=os.map(([o,i])=>row(o,i)).join('')}
+   h=`<div class="prompt"><span class="msg">${msg}</span><button class="btn" data-a="cancel">Back</button></div><div class="opts">${body}</div>`}}
+ const eb=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>`;
+ const ng=S.over||bootBanner?'':`<button class="btn" style="flex:none" data-a="newask">${ui.confirmNew?'Tap again to start over':'New game'}</button>`;
+ document.getElementById('bar').innerHTML=`<div class="barrow">${eb}<div style="flex:1;min-width:0">${h}</div>${ng}</div>`}
+function renderSide(){
+ const pi=cur();let h='';
+ h+=S.order.map((i,k)=>{const q=S.players[i];return`<div class="pp ${i===pi&&!S.over?'on':''}"><h3 style="background:${q.color}">${esc(q.name)}<span>${k+1}${['st','nd','rd','th'][k]}</span></h3>
+ <div class="stats"><div><b>£${q.money}</b><small>money</small></div><div><b>${q.income>=0?'+':''}${q.income}</b><small>income</small></div><div><b>£${q.spent}</b><small>spent</small></div><div><b>${q.vp}</b><small>VP</small></div><div><b>${q.hand.length}</b><small>cards</small></div></div>
+ <div class="next">${TYPES.map(t=>{const li=curLv(q,t);return li<0?'':`<span class="mt">${icon(t,TCOL[t])}${RM[TILES[t][li].l]}${TILES[t][li].e1?icon('canal','#5cc4ff'):TILES[t][li].e2?icon('rail','#d9c9a6'):''}</span>`}).join('')}</div></div>`}).join('');
+ h+=`<h2>Game log</h2><div class="log">${S.log.slice(0,70).map(l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`}).join('')}</div>`;
+ h+=`<details><summary>How to play</summary><ul>
+<li>Two eras (canal, then rail) of 8 rounds. Canal round 1 gives 1 action; every other round gives 2. Every action discards a card, and you refill to 8.</li>
+<li><b>Build</b>: a town card builds in that town, even off your network; an industry card builds that industry in a town on your network (anywhere if you have nothing on the board). With 2 actions left you can discard any 2 cards to build anything anywhere. Canal era: one tile per town per player.</li>
+<li>Single-icon spaces fill before dual spaces. You can overbuild your own tiles with a higher level, and anyone's coal mine or iron works once no cubes of that type are left anywhere.</li>
+<li>Coal: nearest connected mine (free), else the market, which needs a connection to a market trade icon (⚓ external markets and every port tile). Iron: any iron works anywhere (free), else the market. Empty markets charge £5.</li>
+<li>New coal mines connected to ⚓ sell coal to the market; iron works always sell iron. Mines and iron works flip when empty; shipyards flip when built.</li>
+<li><b>Sell</b> flips your mills: each one uses a connected unflipped port (both flip) or, if connected to ⚓, the distant cotton market, which gives bonus income until it reaches X.</li>
+<li>Flipping moves your income marker; income is paid each round. Least money spent goes first next round.</li>
+<li><b>Network</b>: canal £3; rail £5 + 1 coal, or two rails for £15 + 2 coal. Liverpool–Birkenhead is a virtual link for building only.</li>
+<li><b>Develop</b> removes 1–2 of your lowest tiles for 1 iron each. Level I tiles can't be built in the rail era and leave the board after canal scoring; shipyard 0 can never be built.</li>
+<li>Scoring each era: flipped tiles' VP; each link scores 1 per flipped tile in both towns (Blackpool, Southport, Northwich and the external markets count 2). End of game: 1 VP per £10.</li>
+<li>After your last action you can review the board, then <b>End turn</b>. <b>Undo</b> takes back your last action; <b>Restart turn</b> takes back the whole turn — until you end it.</li>
+<li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul></details>
+`;
+ document.getElementById('side').innerHTML=h}
+let matOpen=false;try{matOpen=localStorage.getItem('cc_matopen')==='1'}catch(e){}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='indd'){matOpen=e.target.open;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}}},true);
+function renderMat(){
+ const me=S.players[0],pick=!S.over&&cur()===0&&ui.pending;
+ let m=`<div class="ind-mat"><div></div>${[1,2,3,4].map(()=>'<div></div>').join('')}`;m='<div class="ind-mat">';
+ for(const t of TYPES){const li0=curLv(me,t);m+=`<div class="lab">${icon(t,TCOL[t])}${TNAME[t]}</div>`;
+  const L=TILES[t];for(let k=0;k<4;k++){const d=L[k];if(!d){m+='<div></div>';continue}
+   const left=me.tiles[t][k];const res=[d.coal?d.coal+' coal':'',d.iron?d.iron+' iron':''].filter(Boolean).join(' ');
+   m+=`<div class="it ${k===li0?'cur':''} ${left?'':'gone'}" title="${d.e1?'canal era only':d.e2?'rail era only':''}"><b>${RM[d.l]}</b> ×${left}${eraBadge(d)}${d.nb?'<br>develop away':`<br>£${d.cost}${res?'+'+res.replace(' coal','c').replace(' iron','i'):''} ★${d.vp} +${d.inc}`}</div>`}}
+ m+='</div>';
+ const h=`<div class="row"><div><h2 style="margin-top:2px">${pick?'Tap a card to discard':'Your hand'}</h2><div class="hint" style="margin:-2px 0 6px">${Object.entries(REGIONS).map(([n,r])=>`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r.c};margin:0 3px 0 8px;vertical-align:-1px"></span>${n}`).join('')}</div><div class="hand">${me.hand.map((c,i)=>cardHtml(c,i,pick)).join('')||'<span class="hint">No cards — wait for the next era.</span>'}</div></div>
+ <div style="flex:1;min-width:300px"><details id="indd" class="indd"${matOpen?' open':''}><summary><b>Your industries</b> <span class="hint">— next: ${TYPES.map(t=>{const li=curLv(me,t);return li<0?'':`${icon(t,TCOL[t])}${RM[TILES[t][li].l]}`}).join(' ')}</span></summary><div class="indpanel"><div class="hint">cost · ★ VP · + income spaces; c = coal, i = iron</div>${m}</div></details></div></div>`;
+ document.getElementById('mat').innerHTML=h}
+function render(){if(!S)return;requestAnimationFrame(()=>{const b=document.getElementById('bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')});if(cur()!==0||S.over)all=null;renderMap();renderBar();renderMat();renderSide()}
+
+/* ---------- input ---------- */
+const reset=()=>{ui={mode:null,opts:[],pending:null,town:null,picked:[]}};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ if(a==='new'){bootBanner=false;newGame();return}
+ if(a==='newask'){if(ui.confirmNew){bootBanner=false;newGame()}else{ui.confirmNew=true;render();clearTimeout(window._nc);window._nc=setTimeout(()=>{ui.confirmNew=false;render()},4000)}return}
+ if(a==='cont'){bootBanner=false;render();if(!S.over&&S.players[cur()].bot)timer=setTimeout(botStep,750);return}
+ if(!S||S.over||cur()!==0)return;
+ if(a==='undo'){undo();return}
+ if(a==='restart'){restartTurn();return}
+ if(a==='endturn'){S.awaitEnd=false;all=null;endTurn();return}
+ if(S.awaitEnd)return;
+ const pickOpt=o=>{if(o.act==='build'&&!o.dbl){all=null;act(0,o,o.ci);return true}
+  if(o.act==='rail2first'){ui={mode:'rail2b',opts:secondRail(0,o),pending:null,town:null,picked:[]};return false}
+  ui.pending=o;ui.picked=[];return false};
+ if(a==='mode'){matOpen=false;if(!all)all=allOptions(0);ui={mode:v,opts:all[v],base:all[v],btype:null,pending:null,town:null,picked:[],devSel:[]};if(v==='pass'||(v==='loan'&&all.loan.length===1))ui.pending=all[v][0]}
+ else if(a==='opt'){if(pickOpt(ui.opts[+v]))return}
+ else if(a==='card'){const o=ui.pending;if(!o)return;const i=+v;
+  if(o.dbl){ui.picked=ui.picked.includes(i)?ui.picked.filter(x=>x!==i):[...ui.picked,i];if(ui.picked.length<2){render();return}all=null;act(0,o,ui.picked);return}
+  all=null;act(0,o,i);return}
+ else if(a==='btype'){ui.btype=v;ui.opts=ui.base.filter(o=>o.type===v)}
+ else if(a==='devpick'){ui.devSel=[...(ui.devSel||[]),v];if(ui.devSel.length===2){const key=ts=>[...ts].sort((x,y)=>TYPES.indexOf(x)-TYPES.indexOf(y)).join('+');const o=ui.opts.find(o=>key(o.types)===key(ui.devSel));if(o)ui.pending=o;else ui.devSel.pop()}}
+ else if(a==='devone'){const o=ui.opts.find(o=>o.types.length===1&&o.types[0]===ui.devSel[0]);if(o)ui.pending=o}
+ else if(a==='devclear'){ui.devSel=[]}
+ else if(a==='town'){ui.town=v}
+ else if(a==='linkpick'){const o=ui.opts.find(x=>(ui.mode==='rail2b'?x.i2:x.i)===+v);if(o&&pickOpt(o))return}
+ else if(a==='cancel'){if(ui.mode==='build'&&!ui.pending&&(ui.town||ui.btype)){if(ui.town)ui.town=null;else{ui.btype=null;ui.opts=ui.base}}else if(ui.mode==='develop'&&!ui.pending&&(ui.devSel||[]).length){ui.devSel=[]}else if(ui.pending&&ui.mode==='develop'){ui={...ui,pending:null,picked:[],devSel:[]}}else if(ui.pending&&ui.mode!=='pass'&&!(ui.mode==='loan'&&ui.opts.length===1)){ui={...ui,pending:null,picked:[]}}else reset()}
+ render()});
+
+/* ---------- boot ---------- */
+const saved=load();
+if(saved&&!saved.over&&saved.players){S=saved;tidyNames();try{const u=JSON.parse(localStorage.getItem(SAVE+'_undo'));if(u&&Array.isArray(u.hist)){U.hist=u.hist;U.start=u.start}}catch(e){}
+ if(!U.start&&!S.players[cur()].bot&&!S.awaitEnd){U.start=JSON.stringify(S);U.hist=U.hist||[]}
+ bootBanner=true;render(); // (games saved before undo existed get their restart point where they resume)
+ document.querySelector('#bar .barrow > div:last-child').innerHTML=`<div class="prompt"><span class="msg">A saved game was found.</span><button class="btn go" data-a="cont">Continue</button><button class="btn" data-a="new">New game</button></div>`}
+else newGame();
+}
+</script>
+</body>
+</html>
