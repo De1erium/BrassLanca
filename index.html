@@ -32,76 +32,84 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 <symbol id="i-ship" viewBox="0 0 24 24"><path fill="currentColor" d="M2 15h20l-3.5 6h-13zM6 13V8h5V3h2v5h5v5z"/></symbol>
 </defs></svg>
 <style>
-#app{display:grid;grid-template-columns:114px minmax(0,1fr) 246px 236px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar bar bar bar" "mat board side log";height:100vh;height:100dvh}
-#log .log{max-height:none}
-#side .stats small{font-size:11.5px}#side .stats b{font-size:17px}
-#log{grid-area:log;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px}
-#bar{grid-area:bar;position:relative;z-index:30!important;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px;box-shadow:0 2px 10px #0008}
-#boardWrap{grid-area:board;background:radial-gradient(circle at 40% 40%,#232a33,#0c0e11);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#app{display:grid;grid-template-columns:minmax(0,1fr) clamp(364px,31vw,440px);height:100vh;height:100dvh}
+#boardWrap{position:relative;background:radial-gradient(circle at 40% 40%,#232a33,#0c0e11);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}
 #map{width:100%;height:100%;touch-action:manipulation}
-#side{grid-area:side;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px}
-#mat{grid-area:mat;background:var(--panel);border-right:1px solid var(--line);padding:8px 8px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;z-index:5}
-#mat .row{flex-direction:column;gap:10px;flex-wrap:nowrap}#mat .row>div{min-width:0!important;width:100%}#mat .hand{flex-direction:column;align-items:center;flex-wrap:nowrap}#mat .cardf{width:96px;height:96px}#mat .rleg{display:none}
-#mat .indd summary{flex-direction:column;align-items:flex-start;padding:6px 8px;font-size:14px}#mat .indd summary .hint{display:flex;flex-wrap:wrap;gap:2px}
-#mat .indpanel{position:fixed;left:124px;top:calc(var(--barH,70px) + 8px);bottom:auto;right:auto}
-@media (max-width:900px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 60vh auto auto;grid-template-areas:"bar bar" "board board" "mat mat" "side log";height:auto}#bar{position:sticky;top:0}#side{border-left:0}#mat{max-height:none;overflow:visible;border-right:0;border-top:1px solid var(--line)}#mat .row{flex-direction:row;flex-wrap:wrap}#mat .hand{flex-direction:row;flex-wrap:wrap}#mat .cardf{width:84px;height:110px}#mat .rleg{display:block}#mat .indd summary{flex-direction:row;align-items:center}#mat .indpanel{position:static}#log .log{max-height:70vh}}
-.barrow{display:flex;gap:12px;align-items:flex-start}
-.eraB{flex:none;display:flex;align-items:center;gap:8px;border-radius:8px;padding:5px 12px 5px 9px;color:#fff;box-shadow:inset 0 0 0 1px #fff3}.eraB.cn{background:#1f6d9e}.eraB.rl{background:#7a5a2c}
-.eraB svg{width:22px;height:22px}.eraB small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;opacity:.9}.eraB b{display:block;font-size:20px;line-height:1.1}
-.prompt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.prompt .msg{font-weight:600;font-size:18px}.prompt .msg i{font-style:normal;color:var(--accent)}
-.btn{min-height:44px;font-size:17px;border:1px solid #3b4450;background:var(--panel2);border-radius:6px;padding:5px 12px;font-weight:600}
-.btn:hover:not(:disabled){border-color:var(--accent)}.btn:disabled{opacity:.35;cursor:default}
-.btn.go{background:#2f63b3;border-color:#3d74c8;color:#fff}.btn.warn{background:var(--brick);border-color:var(--brick);color:#fff}
-.btn small{font-size:14px;font-weight:400;color:#aab3bf;margin-left:4px}
-.opts{position:fixed;right:0;top:var(--barH,70px);bottom:0;width:530px;max-width:60vw;display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding:10px;background:#1a1e24;border:1px solid #3b4450;border-radius:8px;box-shadow:0 10px 30px #000c;z-index:10}
-.opt{text-align:left;min-height:46px;font-size:16.5px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:6px 10px}
-.orow{display:flex;align-items:center;justify-content:space-between;gap:10px}.om{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.tgs{display:flex;flex-wrap:wrap;gap:4px;width:100%}.tg{font-size:13px;padding:1px 7px;border-radius:9px;background:#ffffff14;color:#c9d1db}.tg.ok{background:#2a8a5233;color:#9be3b8}.tg.warn{background:#e8a51433;color:#ffd98a}.pr2{flex:none;font-weight:800;font-size:18px;color:#ffd98a}.rdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:0}.om .ic{width:24px;height:24px}
-.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}.devp .ic{width:26px;height:26px}
-.hint{color:var(--mute);font-size:14.5px}
-.pp{background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+#panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
+#bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 6px}
+#side{flex:none;padding:0 10px 8px}
+#ctx{flex:none;display:flex;flex-direction:column;min-height:0;padding:9px 10px;background:#14181d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#mat{flex:none;padding:8px 10px 4px}
+#log{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px 8px}
+#panel.listing #log,#panel.listing #mat{display:none}#panel.listing #ctx{flex:1}
+@media (max-width:900px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:58vh auto;height:auto}#panel{border-left:0;border-top:1px solid var(--line)}#log{min-height:280px}.log{max-height:50vh}.opts{max-height:46vh}}
+.eraB{flex:1;display:flex;align-items:center;gap:8px;border-radius:8px;padding:4px 12px 4px 9px;color:#fff;box-shadow:inset 0 0 0 1px #fff3}.eraB.cn{background:#1f6d9e}.eraB.rl{background:#7a5a2c}
+.eraB svg{width:22px;height:22px}.eraB small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.9}.eraB b{display:block;font-size:18px;line-height:1.1}
+.prompt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.prompt .msg{font-weight:700;font-size:17px;flex:1}.prompt .msg i{font-style:normal;color:var(--accent)}
+.btn{min-height:44px;font-size:16px;border:1px solid #3b4450;background:var(--panel2);border-radius:8px;padding:5px 12px;font-weight:600}
+.btn:active:not(:disabled),.opt:active:not(:disabled){transform:scale(.97);border-color:var(--accent)}.btn:disabled{opacity:.3;cursor:default}
+.btn.go{background:#2f63b3;border-color:#3d74c8;color:#fff}.btn.sm{min-height:40px;font-size:14.5px;padding:4px 10px}.btn.big{min-height:52px;font-size:18px;width:100%}
+.acts{display:grid;gap:6px;margin-top:8px}.acts .btn{min-height:48px;padding:4px}
+.lw{margin-top:8px;padding:8px 10px;border-radius:8px;background:#e8a51429;border:1px solid #e8a514;color:#ffd98a;font-size:15px}.lw b{color:#fff}.lwb{font-size:12px;font-weight:800;background:#e8a514;color:#111;border-radius:8px;padding:0 6px}
+.urow{display:flex;gap:6px;margin-top:6px}.urow .btn{flex:1}
+.last{margin-top:6px;font-size:14.5px;color:#c9d1db;border-left:3px solid var(--line);padding-left:8px}
+.opts{display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;margin-top:8px}
+.opt{flex:none;text-align:left;min-height:48px;font-size:16px;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:6px 10px}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:10px}.om{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.tgs{display:flex;flex-wrap:wrap;gap:4px;width:100%}.tg{font-size:13px;padding:1px 7px;border-radius:9px;background:#ffffff14;color:#c9d1db}.tg.ok{background:#2a8a5233;color:#9be3b8}.tg.warn{background:#e8a51433;color:#ffd98a}.pr2{flex:none;font-weight:800;font-size:18px;color:#ffd98a}.rdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.om .ic{width:24px;height:24px}
+.opt:disabled{cursor:default}.devp .ic{width:26px;height:26px}
+.hint{color:var(--mute);font-size:14px}
+.ts{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 8px;border-radius:6px;background:#ffffff0a}.ts .chip{flex:none;width:12px;height:12px;border-radius:3px}.th{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;border-radius:8px;padding:6px 10px}
+.phead,.pp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,3.4fr);align-items:center}
+.phead{font-size:12px;color:var(--mute);padding:0 2px 2px}.phead div,.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+.pp{background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-bottom:4px;overflow:hidden;min-height:38px}
 .pp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.pp h3{margin:0;padding:7px 10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.pp h3 span{font-size:14px;font-weight:600;background:#0006;border-radius:10px;padding:1px 8px}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;padding:6px 4px 2px}
-.stats b{display:block;font-size:19px}.stats small{color:var(--mute);font-size:13px}
-.next{display:flex;gap:4px;padding:4px 8px 8px;flex-wrap:wrap}
+.pp h3{margin:0;align-self:stretch;display:flex;align-items:center;gap:5px;padding:0 8px;font-size:15.5px;color:#fff;white-space:nowrap}
+.pp h3 span{font-size:11.5px;font-weight:700;background:#0006;border-radius:8px;padding:0 5px}
+.stats b{font-size:16.5px;font-weight:700}.stats b.vp{color:#ffd98a}
+.next{grid-column:1/-1;display:flex;gap:4px;padding:5px 8px;flex-wrap:wrap;border-top:1px solid var(--line)}
 .mt{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:700;border-radius:4px;padding:2px 5px;background:#0005}
 .mt svg,.ic{width:18px;height:18px}
-h2{font-size:15px;margin:12px 0 6px;color:var(--mute);font-weight:600}
-.log{font-size:14.5px;max-height:300px;overflow-y:auto;background:#0003;border-radius:6px;padding:4px 8px}
+h2{font-size:14px;margin:0 0 6px;color:var(--mute);font-weight:600}h2.act{color:var(--accent);animation:glow 1.2s ease-in-out infinite}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;padding:6px 10px;border-radius:6px;min-height:34px}.tabs button.on{background:var(--panel2);color:var(--ink)}
+.log{flex:1;min-height:0;font-size:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0003;border-radius:6px;padding:4px 8px}
 .log p{margin:0;padding:3px 0 3px 7px;border-bottom:1px solid #ffffff0d}
-.log p.rh{margin:8px 0 4px;padding:7px 10px;border:0;border-left:5px solid var(--accent);border-radius:6px;background:#e8a51426;color:#ffd98a;font-weight:700}
+.log p.rh{margin:8px 0 4px;padding:6px 10px;border:0;border-left:5px solid var(--accent);border-radius:6px;background:#e8a51426;color:#ffd98a;font-weight:700}
 .log p.rs{padding:5px 10px;border:0;border-left:5px solid #5cc4ff;border-radius:6px;background:#5cc4ff1f;color:#bfe9ff;font-weight:600}
-.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.hand{display:flex;gap:6px;flex-wrap:wrap}
-.cardf{width:84px;height:110px;border-radius:7px;border:2px solid #0008;background:linear-gradient(#ece3cf,#d6c8a8);color:#2a2217;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px;font-size:13px;font-weight:700;text-align:center;box-shadow:0 3px 8px #0007}
-.cardf .ti{font-size:13.5px;line-height:1.1;overflow-wrap:break-word}.cardf svg{width:32px;height:32px}.cardf .ss{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.cardf .ss svg{width:16px;height:16px}.cardf .ss.many svg{width:13px;height:13px}
-button.cardf{cursor:pointer}button.cardf:hover{outline:3px solid var(--accent)}
+.log ul{margin:4px 0;padding-left:18px}.log li{margin:5px 0}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cardf{height:76px;border-radius:7px;border:2px solid #0008;background:linear-gradient(#ece3cf,#d6c8a8);color:#2a2217;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px 6px;font-weight:700;text-align:center;box-shadow:0 2px 6px #0007}
+.cardf .ti{font-size:13px;line-height:1.1;overflow-wrap:break-word;height:30px;display:flex;align-items:center;justify-content:center}.cardf svg{width:26px;height:26px}.cardf .ss{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.cardf .ss svg{width:16px;height:16px}.cardf .ss.many svg{width:13px;height:13px}
+button.cardf{cursor:pointer;box-shadow:0 0 0 2px #e8a51466,0 2px 6px #0007}button.cardf:active{transform:scale(.95)}button.cardf.sug{box-shadow:0 0 0 3px var(--accent),0 2px 6px #0007}
 .cardf.ind{background:linear-gradient(#d9e2ea,#aebdcb)}
 .ind-mat{display:grid;grid-template-columns:auto repeat(4,minmax(96px,140px));gap:4px;font-size:13.5px;min-width:520px;margin-top:6px}
 .ind-mat .lab{display:flex;align-items:center;gap:5px;font-weight:600;padding-right:6px;min-width:max-content;white-space:nowrap}
 .it{border-radius:5px;padding:2px 5px;background:#0004;border:1px solid var(--line);line-height:1.25}
 .eb{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:800;padding:0 4px;border-radius:3px;margin-left:3px;vertical-align:1px;line-height:15px}.eb svg{width:11px;height:11px}.eb.c{background:#1f6d9e;color:#e3f5ff}.eb.r{background:#7a6a4c;color:#fff4df}
-.it.cur{border-color:var(--accent);background:#e8a5141f}.it.gone{opacity:.25}
-.it b{font-size:15px}
-.over{background:var(--brick);color:#fff;padding:10px 12px;border-radius:8px}
-.over ol{margin:4px 0 8px;padding-left:20px}
-details{margin-top:12px;font-size:15px}#indpop{position:fixed;z-index:40;background:#1a1e24;border:1px solid #3b4450;border-radius:10px;box-shadow:0 12px 34px #000d;padding:10px 12px;max-height:80vh;overflow:auto;max-width:94vw}.iphead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.iphead .btn{margin-left:auto}
-.indd{margin-top:0;position:relative}.indpanel{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;background:#1a1e24f7;border:1px solid #3b4450;border-radius:10px;box-shadow:0 12px 34px #000d;padding:10px 12px;max-height:62vh;overflow:auto;width:max-content;max-width:min(720px,94vw)}
-@media (max-width:900px),(orientation:portrait){.opts{position:static;width:auto;max-height:32vh;margin-top:8px;box-shadow:none}.indpanel{position:static;box-shadow:none;max-width:none;width:auto;margin-top:6px}}.indd summary{font-size:16px;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.indd summary::-webkit-details-marker{display:none}.indd summary{list-style:none}.indd summary::before{content:'▸';font-size:18px;color:var(--accent)}.indd[open] summary::before{content:'▾'}.indd summary .ic{vertical-align:-3px;margin-left:6px}summary{cursor:pointer;font-weight:600;min-height:32px}details li{margin:3px 0}
+.it.cur{border-color:var(--accent);background:#e8a5141f}.it.gone{opacity:.25}.it b{font-size:15px}
+#indpop{position:fixed;z-index:40;background:#1a1e24;border:1px solid #3b4450;border-radius:10px;box-shadow:0 12px 34px #000d;padding:10px 12px;max-height:80vh;overflow:auto;max-width:94vw}.iphead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.iphead .btn{margin-left:auto}
+#modal{position:fixed;inset:0;z-index:60;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+.sheet{background:var(--panel);border:1px solid #3b4450;border-radius:14px;box-shadow:0 20px 60px #000;padding:18px 20px;width:min(540px,94vw)}
+.sheet h1{margin:0 0 2px;font-size:24px;line-height:1.1}.sheet .win{display:block;font-size:26px;color:#ffd98a;margin-bottom:2px}
+.sheet table{width:100%;border-collapse:collapse;margin:12px 0 14px;font-size:16px}.sheet th{font-size:12.5px;color:var(--mute);font-weight:600;text-align:right;padding:4px 6px}.sheet td{padding:8px 6px;border-top:1px solid var(--line);text-align:right}.sheet td:first-child,.sheet th:first-child{text-align:left}.sheet td.tot{font-weight:800;font-size:19px;color:#ffd98a}
+.sheet .chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
 .pop{animation:pop .7s ease-out;transform-box:fill-box;transform-origin:center}
 @keyframes pop{0%{transform:scale(1.6);opacity:.2}60%{transform:scale(.92)}100%{transform:scale(1);opacity:1}}
 .glow{animation:glow 1.2s ease-in-out}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 <div id="app">
-  <div id="bar"><div class="prompt"><span class="msg">Loading…</span></div></div>
   <div id="boardWrap"><svg id="map" viewBox="0 0 1010 940" role="img" aria-label="Game board: Lancashire towns, links, industries and markets"></svg></div>
-  <div id="mat"></div>
-  <div id="side"></div>
-  <div id="log"></div>
+  <div id="panel">
+    <div id="bar"></div>
+    <div id="side"></div>
+    <div id="ctx"><div class="prompt"><span class="msg">Loading…</span></div></div>
+    <div id="mat"></div>
+    <div id="log"></div>
+  </div>
   <div id="indpop" style="display:none"></div>
+  <div id="modal"></div>
 </div>
 <script>
 {
@@ -342,6 +350,7 @@ function newGame(){
  ui={mode:null,opts:[],pending:null,town:null,picked:[]};startTurn()}
 function startTurn(){
  if(S.over){render();return}
+ clearTimeout(timer);if(S.summary&&!S.summary.final){save();render();return} // wait for the era summary to be dismissed
  const pi=cur(),p=S.players[pi];
  S.actionsLeft=(S.era===1&&S.round===1)?1:2;
  if(!p.hand.length){endTurn();return}
@@ -351,7 +360,7 @@ function act(pi,o,cis){
  if(!Array.isArray(cis))cis=[cis];
  const human=!S.players[pi].bot;if(human)U.hist.push(JSON.stringify(S));
  execute(pi,o,cis);S.actionsLeft-=o.dbl?2:1;
- ui={mode:null,opts:[],pending:null,town:null,picked:[]};
+ {const insp=ui.inspect;ui={mode:null,opts:[],pending:null,town:null,picked:[]};if(!human)ui.inspect=insp}
  if(human&&(S.actionsLeft<=0||!S.players[pi].hand.length)){S.awaitEnd=true;save();render();return} // let the player review, undo or end the turn
  if(S.actionsLeft<=0||!S.players[pi].hand.length)endTurn();
  else{save();render();if(S.players[pi].bot)timer=setTimeout(botStep,750)}}
@@ -367,22 +376,24 @@ function endRound(){
  S.order=[...S.order].sort((a,b)=>S.players[a].spent-S.players[b].spent);
  S.players.forEach(p=>p.spent=0);S.round++;S.turnIdx=0;
  if(S.round>8){endEra();return}
- log(`Round ${S.round} begins. Turn order: ${S.order.map(i=>S.players[i].name.split(' ')[0]).join(', ')}.${S.era===2&&S.round===5?' Loans are now closed.':''}`);startTurn()}
+ log(`Round ${S.round} begins. Turn order: ${S.order.map(i=>S.players[i].name.split(' ')[0]).join(', ')}.${S.era===2&&S.round===5?' Loans are now closed.':S.era===2&&S.round>=2&&S.round<=4?` ${5-S.round===1?'Last round to take a loan.':(5-S.round)+' rounds left to take a loan.'}`:''}`);startTurn()}
 function endEra(){
  const gain=[0,0,0,0];
  for(const l of S.links){const[a,b]=LINKS[l.i];gain[l.owner]+=linkVal(a)+linkVal(b)}
  const lk=[...gain];
  for(const t of S.tiles)if(t.flipped)gain[t.owner]+=def(t).vp;
  S.players.forEach((p,i)=>{p.vp+=gain[i];log(`${S.era===1?'Canal':'Rail'}-era scoring: ${p.name} +${gain[i]} VP (${lk[i]} from links).`,i)});
+ const sumRows=S.players.map((p,i)=>({links:lk[i],tiles:gain[i]-lk[i],cash:0}));
  if(S.era===1){
   S.links=[];S.tiles=S.tiles.filter(t=>def(t).l!==1);
   S.dcm={pos:0,tiles:shuffle([...DCM_TILES]),disc:[]};
   S.era=2;S.round=1;S.turnIdx=0;S.deck=makeDeck(64);S.players.forEach(refill);
-  log('The rail era begins. Canals and level I tiles are gone; level II+ tiles stay. The distant cotton market is reset.');startTurn()}
- else{S.players.forEach((p,i)=>{const b=Math.floor(p.money/10);p.vp+=b;if(b)log(`${p.name} scores ${b} VP for £${p.money} cash.`,i)});
-  S.over=true;log('Game over.');save();render()}}
+  log('The rail era begins. Canals and level I tiles are gone; level II+ tiles stay. The distant cotton market is reset.');
+  if(!noSummary)S.summary={title:'Canal era scoring',final:false,rows:sumRows};startTurn()}
+ else{S.players.forEach((p,i)=>{const b=Math.floor(p.money/10);sumRows[i].cash=b;p.vp+=b;if(b)log(`${p.name} scores ${b} VP for £${p.money} cash.`,i)});
+  S.over=true;S.summary={title:'Final scoring',final:true,rows:sumRows};log('Game over.');save();render()}}
 function ranking(){return[...S.players].sort((a,b)=>b.vp-a.vp||b.income-a.income||b.money-a.money)}
-let bootBanner=false;
+let bootBanner=false,noSummary=false;
 const U={hist:[],start:null}; // undo history for the human's current turn
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));localStorage.setItem(SAVE+'_undo',JSON.stringify(U))}catch(e){}}
 const ROLE=/ · (cotton|coal & iron|rails & ships)/g;
@@ -392,42 +403,73 @@ function undo(){if(U.hist.length)restore(U.hist.pop())}
 function restartTurn(){if(U.start){U.hist=[];restore(U.start)}}
 function load(){try{const s=localStorage.getItem(SAVE);return s?JSON.parse(s):null}catch(e){return null}}
 
-/* ---------- bots ---------- */
-function score(pi,o){const base=score0(pi,o),p=S.players[pi];if(p.income<0&&o.total&&p.money-o.total< -p.income*(9-S.round))return base-4;return base}
-function score0(pi,o){
- const p=S.players[pi],st=p.style,rEra=8-S.round,rem=S.era===1?rEra+8:rEra,more=S.actionsLeft>1;
- const mult=d=>(S.era===1&&d.l>=2)?1.8:1;
- if(o.act==='build'){
-  const d=TILES[o.type][o.li];let fl=0,cash=0;
-  if(o.type==='ship')fl=1;
-  else if(o.type==='coal'||o.type==='iron'){const m=o.type,N=m==='coal'?NC:NI;let c=S[m],left=d.out;
-   if(m==='iron'||hasAccess(reach([o.town])))while(left>0&&c<N){cash+=priceSell(m,c);c++;left--}
-   const conn=m==='iron'||hasAccess(reach([o.town]));fl=left===0?1:!conn?(rEra>=3?.35:.1):rEra>=3?.7:rEra>=1?.45:.1}
-  else if(o.type==='cotton'){const dd=reach([o.town]);const port=S.tiles.some(t=>t.type==='port'&&!t.flipped&&dd[t.town]!==undefined),dm=S.dcm.pos<11&&hasAccess(dd);
-   const m2=more&&!o.dbl;fl=port?(m2?.95:rEra>=1?.7:.03):dm?(m2?.5:rEra>=1?.45:.03):(rEra>=2?.3:.03)}
-  else{const dd=reach([o.town]);const ms=S.tiles.filter(t=>t.type==='cotton'&&!t.flipped&&dd[t.town]!==undefined);
-   fl=ms.some(m=>m.owner===pi)&&more?.9:ms.length?(rEra>=1?.6:.05):(rEra>=2?.3:.03);
-   if(!hasAccess(dd))cash+=4}
-  let v=fl*(d.vp*mult(d)+d.inc*rem*.12+1.5+(st[o.type]||0)*2.5)+cash*.5-o.total*.3;
-  if(o.over){const old=tileById(o.over);if(old.owner===pi)v-=old.flipped?def(old).vp*1.2:2}
-  if(o.dbl)v-=4;return v}
- if(o.act==='link'||o.act==='rail2first'){const[a,b]=LINKS[o.i];return(linkVal(a)+linkVal(b))*1.1+(unflippedVal(a)+unflippedVal(b))*.5+(rEra>=2?1.5:0)-o.total*.25+(st.link||0)*2-(S.era===1&&S.round<=2?1:0)}
- if(o.act==='link2'){let v=0;for(const i of[o.i,o.i2]){const[a,b]=LINKS[i];v+=(linkVal(a)+linkVal(b))*1.1+(unflippedVal(a)+unflippedVal(b))*.5}return v+(rEra>=2?2:0)-o.total*.25+(st.link||0)*3-1}
- if(o.act==='sell'){let v=0;const used=new Set();for(const m of millsSellable(pi)){const pt=portFor(m,used),d=def(m);if(pt){used.add(pt.id);v+=d.vp*mult(d)+d.inc*rem*.12+2}else if(o.dist&&hasAccess(reach([m.town])))v+=.55*(d.vp*mult(d)+d.inc*rem*.12)}return v+(o.dist?0:.5)}
- if(o.act==='develop'){let v=-1.5;for(const ty of o.types){const li=curLv(p,ty),d=TILES[ty][li];if(!d)continue;
-  if(d.nb)v+=(st.ship||0)*3;else if(d.e1&&(S.era===2||S.round>=6))v+=1.5+(st[ty]||0)*2;else if(d.e1)v+=(st[ty]||0)*1;else v-=2.5}
-  return v-o.total*.3-(S.era===2&&rEra<=1?3:0)}
- if(o.act==='loan'){const after=p.income-o.k;if(after<-1&&!(S.era===1&&S.round<=2&&after>=-3))return-6;if(p.money<15&&rEra>=2)return 2.5+o.k*.5;if(S.era===2&&(S.round===3||S.round===4)&&p.money<20&&after>=1)return 1.5+o.k*.3;return-4}
- return-4}
+/* ---------- bots ----------
+   Each computer player looks ahead over both actions of its turn: it tries every legal action on a copy of the game,
+   then every follow-up, and scores the resulting position with evalState (an estimate of final VP). */
+let W={cnp:.6,pnm:.5,lc:.9,lct:.75,lp:.7,cd1:.22,cd2:.55,dbl:3.5,liq:3,fh:.28,opp:.3,pot:.2,lm:20,lf:-3,dev:1,linkw:1,inc:.6,passp:.6};
+function evalState(pi){
+ const R1=8-S.round,R=S.era===1?R1+8:R1,pay=S.era===1?R1+8:R1; // rounds left after this one (era / game), income payments left
+ const f=R>=3?W.fh:.1+(W.fh-.1)/3*R,need=16*(R+1); // what £1 is worth in VP now, and how much cash can still be put to use
+ const val=[0,0,0,0],rc={},rch=t=>rc[t]||(rc[t]=reach([t])),pn={};
+ const mills=S.tiles.filter(t=>t.type==='cotton'&&!t.flipped),ports=S.tiles.filter(t=>t.type==='port'&&!t.flipped);
+ const tf=t=>R1>=2?1:R1===1?.9:(t.owner===pi?0:.35); // time left for the owner to act on it
+ for(const t of S.tiles){const d=def(t),keep=S.era===1&&d.l>=2;let p=1,later=1;
+  if(!t.flipped){
+   if(t.type==='coal'){const conn=hasAccess(rch(t.town));p=Math.min(.92,(R1+.5)*(S.era===2?W.cd2:W.cd1)*(conn?1:.7)/t.cubes);later=W.lc}
+   else if(t.type==='iron'){p=Math.min(.92,(R1+.5)*(S.era===2?.35:.3)/t.cubes);later=W.lc}
+   else if(t.type==='cotton'){const dd=rch(t.town),port=ports.some(x=>dd[x.town]!==undefined),dm=S.dcm.pos<9&&hasAccess(dd);
+    p=(port?.85:dm?.5:R1>=3?W.cnp:R1===2?W.cnp/2:.05)*tf(t);later=W.lct}
+   else if(t.type==='port'){const dd=rch(t.town),ms=mills.filter(x=>dd[x.town]!==undefined);
+    p=ms.some(x=>x.owner===t.owner)?.85*tf(t):ms.length?(R1>=1?.6:.35):R1>=3?W.pnm:R1===2?W.pnm/2:.04;later=W.lp}
+   later=Math.max(p,later)}
+  pn[t.id]=p;
+  const q=S.players[t.owner],ever=keep?later:p;
+  val[t.owner]+=d.vp*(keep?p+later:p);
+  if(!t.flipped){const lv=lvl(q.prog+d.inc)-lvl(q.prog);val[t.owner]+=(p*pay*W.inc+(ever-p)*Math.min(pay,6)*.8)*lv*f}}
+ const e=town=>TOWNS[town].g||S.tiles.reduce((s,t)=>s+(t.town===town?pn[t.id]:0),0);
+ for(const l of S.links){const[a,b]=LINKS[l.i];val[l.owner]+=W.linkw*(e(a)+e(b))}
+ S.players.forEach((p,i)=>{const m=p.money;
+  const L=m+p.income*pay;val[i]+=p.vp+f*Math.min(L,need)+.1*Math.max(0,L-need)+(R>=1?W.liq*Math.min(1,m/25):0);
+  if(p.income<0&&m<-p.income*Math.min(pay,3))val[i]-=4;
+  if(R>=2)for(const ty of TYPES){const li=curLv(p,ty);if(li<0)continue;const d=TILES[ty][li];
+   if(d.nb||(d.e1&&(S.era===2||R1<1))||(d.e2&&S.era===1&&R1>3))continue;
+   val[i]+=W.pot*Math.max(0,d.vp*(S.era===1&&d.l>=2?1.8:1)+1-d.cost*f*.6)}});
+ return val[pi]-W.opp*Math.max(...val.filter((v,i)=>i!==pi))}
+function actBonus(pi,o){ // things the position estimate can't see
+ const p=S.players[pi],R1=8-S.round;
+ if(o.act==='develop'){let v=-.4/W.dev;for(const ty of o.types){const li=curLv(p,ty),d=TILES[ty][li];if(!d)continue;
+   if(d.nb)v+=S.era===2||R1<=3?1.6:.5;else if(d.e1&&S.era===2)v+=1.7;else if(d.e1&&R1<=2)v+=1.2;else if(d.e1&&(ty==='coal'||ty==='iron'))v+=.9;else if(d.e1)v+=.2;else v-=2}
+  v*=W.dev;return S.era===2&&R1<=1?v-3:v}
+ if(o.act==='pass')return-W.passp;
+ if(o.dbl)return-W.dbl;
+ if(o.act==='loan')return p.income-o.k<W.lf?-6:p.money>=W.lm?-3:0;
+ return 0}
+const snapOf=()=>{const lg=S.log;S.log=[];const s=JSON.stringify(S);S.log=lg;return s};
+function simulate(snap,pi,o,cis,fn){const keep=S,n=o.act==='sell'&&o.dist?3:1;let r=0;
+ for(let k=0;k<n;k++){S=JSON.parse(snap);if(n>1)shuffle(S.dcm.tiles);execute(pi,o,cis);S.actionsLeft-=o.dbl?2:1;r+=fn()/n}
+ S=keep;return r}
+function botCards(pi,o,A){const p=S.players[pi];
+ const use=p.hand.map(c=>A.build.filter(b=>b.ci!==undefined&&cardKey(p.hand[b.ci])===cardKey(c)).length);
+ const order=p.hand.map((c,i)=>i).sort((a,b)=>use[a]-use[b]||(p.hand[a].kind==='ind')-(p.hand[b].kind==='ind'));
+ return o.ci!==undefined?[o.ci]:o.dbl?order.slice(0,2):[order[0]]}
+function botOptions(pi){const A=allOptions(pi);let opts=[...A.build,...A.link,...A.sell,...A.develop,...A.loan,...A.pass];
+ if(A.rail2.length){const lv=o=>{const[a,b]=LINKS[o.i];return linkVal(a)+linkVal(b)+.5*(unflippedVal(a)+unflippedVal(b))};
+  for(const f of [...A.rail2].sort((x,y)=>lv(y)-lv(x)).slice(0,3))opts=opts.concat(secondRail(pi,f).sort((x,y)=>lv({i:y.i2})-lv({i:x.i2})).slice(0,4))}
+ return{A,opts}}
 function botStep(){
  if(S.over)return;const pi=cur(),p=S.players[pi];if(!p.bot)return;
- const A=allOptions(pi);let opts=[...A.build,...A.link,...A.sell,...A.develop,...A.loan,...A.pass];
- if(A.rail2.length){const firsts=[...A.rail2].sort((x,y)=>score(pi,y)-score(pi,x)).slice(0,3);for(const f of firsts)opts=opts.concat(secondRail(pi,f))}
- let best=null,bs=-1e9;for(const o of opts){const s=score(pi,o)+Math.random()*1.2;if(s>bs){bs=s;best=o}}
- const use=p.hand.map(c=>A.build.filter(b=>b.ci!==undefined&&cardKey(p.hand[b.ci])===cardKey(c)).length);
- const order=p.hand.map((c,i)=>i).sort((a,b)=>use[a]-use[b]);
- let cis=best.ci!==undefined?[best.ci]:best.dbl?order.slice(0,2):[order[0]];
- act(pi,best,cis)}
+ const{A,opts}=botOptions(pi),snap=snapOf(),two=S.actionsLeft>=2&&p.hand.length>=2;
+ let cand=opts.map(o=>({o,cis:botCards(pi,o,A)}));
+ for(const c of cand)c.v=simulate(snap,pi,c.o,c.cis,()=>evalState(pi))+actBonus(pi,c.o);
+ if(two){cand.sort((a,b)=>b.v-a.v);
+  for(const c of cand.slice(0,14)){if(c.o.dbl)continue;
+   c.v=actBonus(pi,c.o)+simulate(snap,pi,c.o,c.cis,()=>{if(!S.players[pi].hand.length)return evalState(pi);
+    const B=botOptions(pi),s2=snapOf();let best=-1e9;
+    for(const o2 of B.opts){if(o2.dbl)continue;const v=simulate(s2,pi,o2,botCards(pi,o2,B.A),()=>evalState(pi))+actBonus(pi,o2);if(v>best)best=v}
+    return best})}
+  cand=cand.slice(0,14)}
+ let best=null;for(const c of cand){c.v+=Math.random()*.25;if(!best||c.v>best.v)best=c}
+ act(pi,best.o,best.cis)}
 
 /* ---------- render ---------- */
 const icon=(t,c='currentColor',x,y,s)=>x===undefined?`<svg class="ic" style="color:${c}"><use href="#i-${t}"/></svg>`:`<use href="#i-${t}" x="${x}" y="${y}" width="${s}" height="${s}" style="color:${c}"/>`;
@@ -454,7 +496,7 @@ function renderMap(){
   return r};
  LINKS.forEach(([a,b,e],i)=>{if(S.links.some(l=>l.i===i))return;const A=TOWNS[a],B=TOWNS[b];
   if(i===firstSel){h+=line(A,B,'#e8a514',12,'')+line(A,B,'#fff',3,'');return}
-  if(legal.has(i)){h+=line(A,B,'#e8a514',12,'')+(S.era===1?line(A,B,'#7cc8f0',4,''):rails(A,B,'#1a1a1a',1.8,3))+line(A,B,'transparent',30,'',` data-a="linkpick" data-v="${i}" style="cursor:pointer"`);return}
+  if(legal.has(i)){h+=line(A,B,'#e8a514',12,'')+(S.era===1?line(A,B,'#7cc8f0',4,''):rails(A,B,'#1a1a1a',1.8,3))+line(A,B,'transparent',42,'',` data-a="linkpick" data-v="${i}" style="cursor:pointer"`);return}
   h+=route(A,B,e)});
  for(const l of S.links){const[a,b,e]=LINKS[l.i],A=TOWNS[a],B=TOWNS[b],c=S.players[l.owner].color;
   let g=line(A,B,'#05070a',17,'')+line(A,B,c,12,'');
@@ -480,7 +522,7 @@ function renderMap(){
      for(let k=0;k<t.cubes;k++)h+=`<rect x="${x+2+(k%6)*4.6}" y="${y+21+(k>5?-5:0)}" width="3.8" height="3.8" fill="${t.type==='coal'?'#111':'#e07a2a'}" stroke="#fff8" stroke-width=".6"/>`}
     if(es)h+=`<rect x="${x+1}" y="${y+3}" width="3.5" height="24" rx="1.5" fill="${es}" stroke="#05070a" stroke-width=".7"/>`;
     h+='</g>'}});
-  if(bt.has(name))h+=`<rect x="${x0-11}" y="${y0-33}" width="${w+22}" height="76" fill="transparent" data-a="town" data-v="${esc(name)}" style="cursor:pointer"/>`}
+  if(ui.inspect===name)h+=`<rect x="${x0-11}" y="${y0-31}" width="${w+22}" height="72" rx="10" fill="none" stroke="#fff" stroke-width="2.5"/>`}
  const box=n=>{const T=TOWNS[n];if(T.ext){const w=n.length*10.2+60;return[T.x-w/2,T.y-17,w,34]}if(T.g)return[T.x-50,T.y-14,100,28];
   const k=T.s.length,w=k*34-4,bw=Math.max(w+12,(n.length+(T.a?2:0))*7.3+14);return[T.x-bw/2,T.y-26,bw,62]};
  const inside=(x,y,[bx,by,bw,bh])=>x>=bx-2&&x<=bx+bw+2&&y>=by-2&&y<=by+bh+2;
@@ -489,6 +531,7 @@ function renderMap(){
    if(vis){run=run||[t,t];run[1]=t;if(run[1]-run[0]>=best[1]-best[0])best=[...run]}else run=null}
   const t=(best[0]+best[1])/2,x=A.x+(B.x-A.x)*t,y=A.y+(B.y-A.y)*t,ini=q.name[0];
   h+=`<g${rec.has('L'+l.i)?' class="glow"':''}><circle cx="${x}" cy="${y}" r="11" fill="${q.color}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" class="own" style="fill:${onColor(q.color)}">${ini}</text></g>`}
+ if(!lm&&!ui.pending)for(const n in TOWNS){const[bx,by,bw,bh]=box(n);h+=`<rect x="${bx-4}" y="${by-4}" width="${bw+8}" height="${bh+8}" fill="transparent" data-a="town" data-v="${esc(n)}"${bt.has(n)?' class="hl"':''} style="cursor:pointer"/>`}
  // market strip
  h+=`<rect x="822" y="0" width="188" height="940" fill="#171b21"/><line x1="822" y1="0" x2="822" y2="940" stroke="#2e353f" stroke-width="2"/>`;
  h+=`<text x="916" y="26" class="mh">${S.era===1?'CANAL ERA':'RAIL ERA'}</text>`;
@@ -515,37 +558,54 @@ function renderMap(){
  h+=`<style>.tn{font:700 15px system-ui,sans-serif;text-anchor:middle;fill:#efe7d4}.ib{font:800 14px system-ui,sans-serif;text-anchor:middle}.own{font:900 13px system-ui,sans-serif;text-anchor:middle}.ext{font:800 13.5px system-ui,sans-serif;text-anchor:middle;fill:#cfe6f3;letter-spacing:.06em}.lv{font:800 10px system-ui,sans-serif;fill:#fff}.vp{font:800 9.5px system-ui,sans-serif;text-anchor:middle;fill:#111}.mh{font:800 13px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6;letter-spacing:.08em}.sm{font:500 12.5px system-ui,sans-serif;text-anchor:middle;fill:#8e97a3}.rn{font:700 13px system-ui,sans-serif;text-anchor:middle}.rl{font:800 14px system-ui,sans-serif;text-anchor:middle;fill:#e8e3d8}.pr{font:700 12.5px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6}</style>`;
  document.getElementById('map').innerHTML=h;S.recent=[]}
 const eraBadge=d=>d.e1?`<span class="eb c" title="Canal era only">${icon('canal','#e3f5ff')}canal</span>`:d.e2?`<span class="eb r" title="Rail era only">${icon('rail','#fff4df')}rail</span>`:'';
-function cardHtml(c,i,click){const sel=ui.picked&&ui.picked.includes(i);
- const rc=c.kind==='town'?RCOL[c.town]:null,bg=rc?` style="background:linear-gradient(${rc} 0 36%,#ece3cf 36%,#d6c8a8)"`:'';
- const inner=c.kind==='town'?`<div class="ti"${c.town.length>10?' style="font-size:11px;color:'+onColor(rc)+'"':' style="color:'+onColor(rc)+'"'}>${esc(c.town)}</div><div class="ss${TOWNS[c.town].s.length>=3?' many':''}">${TOWNS[c.town].s.map(t=>t.includes('|')?`<span style="display:inline-flex;border:1px solid #0005;border-radius:3px">${t.split('|').map(u=>icon(u,TCOLD[u])).join('')}</span>`:icon(t,TCOLD[t])).join('')}</div><div style="font-weight:500;font-size:10.5px">town</div>`
-  :`<div class="ti">${TNAME[c.type]}</div>${icon(c.type,TCOLD[c.type])}<div style="font-weight:500;font-size:10.5px">your network</div>`;
- const st=(bg?bg.slice(8,-1):'')+(sel?';outline:3px solid #e8a514;transform:translateY(-4px)':'');
- return click?`<button class="cardf ${c.kind==='ind'?'ind':''}" data-a="card" data-v="${i}" style="${st}">${inner}</button>`:`<div class="cardf ${c.kind==='ind'?'ind':''}" style="${st}">${inner}</div>`}
+function cardHtml(c,i,click,sug){const sel=ui.picked&&ui.picked.includes(i);
+ const rc=c.kind==='town'?RCOL[c.town]:null,bg=rc?`background:linear-gradient(${rc} 0 48%,#ece3cf 48%,#d6c8a8)`:'';
+ const inner=c.kind==='town'?`<div class="ti" style="color:${onColor(rc)}${c.town.length>10?';font-size:10.5px':''}">${esc(c.town)}</div><div class="ss${TOWNS[c.town].s.length>=3?' many':''}">${TOWNS[c.town].s.map(t=>t.includes('|')?`<span style="display:inline-flex;border:1px solid #0005;border-radius:3px">${t.split('|').map(u=>icon(u,TCOLD[u])).join('')}</span>`:icon(t,TCOLD[t])).join('')}</div>`
+  :`<div class="ti">${TNAME[c.type]}</div>${icon(c.type,TCOLD[c.type])}`;
+ const st=bg+(sel?';outline:3px solid #fff;transform:translateY(-3px)':'');
+ return click?`<button class="cardf ${c.kind==='ind'?'ind':''} ${sug?'sug':''}" data-a="card" data-v="${i}" style="${st}">${inner}</button>`:`<div class="cardf ${c.kind==='ind'?'ind':''}" style="${st}">${inner}</div>`}
+function townSheet(name){const T=TOWNS[name],rc=RCOL[name]||'#3a414b';
+ let h=`<div class="th" style="background:${rc};color:${onColor(rc)}">${esc(name)}</div>`;
+ if(!T.s.length)return h+`<div class="ts">No build spaces. Each link here scores 2 points${T.ext?', and it gives market access':''}.</div>`;
+ return h+T.s.map((sl,si)=>{const t=S.tiles.find(t=>t.town===name&&t.slot===si);
+  if(!t)return`<div class="ts" style="color:var(--mute)">Empty space — ${sl.split('|').map(u=>TNAME[u]).join(' or ')}</div>`;
+  const d=def(t),q=S.players[t.owner];
+  return`<div class="ts"><span class="chip" style="background:${q.color}"></span><span><b>${TNAME[t.type]} ${RM[d.l]}</b> · ${esc(q.name)} · ${t.flipped?`flipped, ★${d.vp} VP`:t.cubes?`${t.cubes} ${t.type} left`:'not flipped yet'}</span></div>`}).join('')}
+const winnerText=()=>{const w=ranking()[0];return w.bot?esc(w.name)+' wins.':'You win!'};
+function loanWarn(){if(S.era!==2||S.round<2||S.round>4)return'';const n=5-S.round;
+ return`<div class="lw">⚠ ${n===1?'<b>Last chance for loans.</b> Loans close after this round.':`<b>${n} rounds left to take a loan.</b> Loans close after round 4.`}</div>`}
 function renderBar(){
- const pi=cur(),p=S.players[pi],mine=!S.over&&pi===0;let h='';
- if(S.over){const rk=ranking();h=`<div class="over"><b>${rk[0].bot?esc(rk[0].name)+' wins.':'You win!'}</b><ol>${rk.map(r=>`<li>${esc(r.name)} — ${r.vp} VP</li>`).join('')}</ol><button class="btn" data-a="new">Play again</button></div>`}
- else if(!mine)h=`<div class="prompt"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p.color}"></span><span class="msg">${esc(p.name)} <i>is taking an action…</i></span></div>`;
- else if(S.awaitEnd)h=`<div class="prompt"><span class="msg">Turn complete — <i>end your turn, or undo</i></span><button class="btn go" data-a="endturn">End turn</button><button class="btn" data-a="undo">↶ Undo last action</button><button class="btn" data-a="restart">⟲ Restart turn</button></div>`;
+ const pi=cur(),p=S.players[pi],mine=!S.over&&pi===0,me=S.players[0];let h='';ui.sug=null;
+ const undoRow=U.hist.length?'<div class="urow"><button class="btn sm" data-a="undo">↶ Undo last action</button><button class="btn sm" data-a="restart">⟲ Restart turn</button></div>':'';
+ const sheet=n=>`<div class="opts">${townSheet(n)}`;
+ if(bootBanner)h=`<div class="prompt"><span class="msg">A saved game was found.</span></div><div class="acts" style="grid-template-columns:1fr 1fr"><button class="btn go" data-a="cont">Continue</button><button class="btn" data-a="new">New game</button></div>`;
+ else if(S.over)h=`<div class="prompt"><span class="msg">Game over — <i>${winnerText()}</i></span></div><div class="acts" style="grid-template-columns:1fr 1fr"><button class="btn" data-a="sumshow">Scores</button><button class="btn go" data-a="new">Play again</button></div>`;
+ else if(ui.inspect&&(!mine||S.awaitEnd||!ui.mode))h=`<div class="prompt"><span class="msg">Town details</span><button class="btn sm" data-a="insclose">Close</button></div>${sheet(ui.inspect)}${mine&&!S.awaitEnd?'<div class="hint">Nothing you can build here right now.</div>':''}</div>`;
+ else if(!mine)h=`<div class="prompt"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p.color}"></span><span class="msg">${esc(p.name)} <i>is playing…</i></span></div>${S.log[0]?`<div class="last">${esc(S.log[0].m)}</div>`:''}`;
+ else if(S.awaitEnd)h=`<div class="prompt"><span class="msg">Turn complete</span></div><div class="acts"><button class="btn go big" data-a="endturn">End turn</button></div>${undoRow}`;
  else{if(!all)all=allOptions(0);
   if(!ui.mode){const M=[['build','Build'],['link',S.era===1?'Canal':'Rail'],...(S.era===2?[['rail2','Rail ×2']]:[]),['sell','Sell'],['develop','Develop'],['loan','Loan'],['pass','Pass']];
-   h=`<div class="prompt"><span class="msg">You <i>must take an action</i> (${S.actionsLeft} left)</span>${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='pass'||k==='loan'?'':`<small>${all[k].length}</small>`}</button>`).join('')}${U.hist.length?'<button class="btn" data-a="undo">↶ Undo</button><button class="btn" data-a="restart">⟲ Restart turn</button>':''}</div>`}
-  else if(ui.pending)h=`<div class="prompt"><span class="msg">${esc(ui.pending.label)} — <i>${ui.pending.dbl?`tap two cards below to discard (${ui.picked.length}/2)`:'tap a card below to discard'}</i></span><button class="btn" data-a="cancel">Back</button></div>`;
-  else if(ui.mode==='develop'){const me=S.players[0],sel=ui.devSel||[];
+   h=`<div class="prompt"><span class="msg">Your turn <i>(${S.actionsLeft} left)</i></span><span class="hint">tap an action or a town</span></div>${loanWarn()}<div class="acts" style="grid-template-columns:repeat(${M.length>6?4:3},minmax(0,1fr))">${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='loan'&&loanWarn()?` <small class="lwb">${5-S.round===1?'last':5-S.round+' left'}</small>`:''}</button>`).join('')}</div>${undoRow}`}
+  else if(ui.pending){const o=ui.pending;let sb='';
+   if(!o.dbl){const use=me.hand.map(c=>all.build.filter(b=>b.ci!==undefined&&cardKey(me.hand[b.ci])===cardKey(c)).length);ui.sug=use.indexOf(Math.min(...use));
+    sb=`<div class="acts"><button class="btn go" data-a="card" data-v="${ui.sug}">Discard ${esc(cardName(me.hand[ui.sug]))} (suggested)</button></div>`}
+   h=`<div class="prompt"><span class="msg">${esc(o.label.replace(/ · .*$/,''))}</span><button class="btn sm" data-a="cancel">Back</button></div><div class="hint" style="margin-top:4px">${o.dbl?`Tap two cards in your hand to discard (${ui.picked.length}/2).`:'Tap any card in your hand to discard, or use the suggestion.'}</div>${sb}`}
+  else if(ui.mode==='develop'){const sel=ui.devSel||[];
    const key=ts=>[...ts].sort((a,b)=>TYPES.indexOf(a)-TYPES.indexOf(b)).join('+');
    const find=ts=>ui.opts.find(o=>key(o.types)===key(ts));
    const lvAfter=t=>{const c=[...me.tiles[t]];for(const x of sel)if(x===t){const i=c.findIndex(n=>n>0);if(i>=0)c[i]--}const i=c.findIndex(n=>n>0);return i<0?null:TILES[t][i].l};
    const can=t=>sel.length<2&&lvAfter(t)!==null&&!!find([...sel,t]);
    const one=sel.length===1?find(sel):null;
-   h=`<div class="prompt"><span class="msg">Develop — <i>${sel.length?'tap a second tile, or remove just this one':'tap a tile to remove from your mat'}</i></span><button class="btn" data-a="cancel">Back</button></div>
+   h=`<div class="prompt"><span class="msg">Develop — <i>${sel.length?'tap a second tile, or remove just one':'tap a tile to remove'}</i></span><button class="btn sm" data-a="cancel">Back</button></div>
    <div class="opts devp">${sel.length?`<div class="hint">Removing: <b>${sel.map(t=>TNAME[t]).join(' + ')}</b></div>`:''}
    ${TYPES.map(t=>{const l=lvAfter(t);return`<button class="opt" data-a="devpick" data-v="${t}" ${can(t)?'':'disabled'} style="display:flex;align-items:center;gap:10px${can(t)?'':';opacity:.4'}">${icon(t,TCOL[t])}<span>${TNAME[t]} ${l===null?'— none left':RM[l]}</span></button>`}).join('')}
    ${one?`<button class="btn go" data-a="devone">Remove just this tile — £${one.total} (1 iron)</button>`:''}
-   ${sel.length?'<button class="btn" data-a="devclear">Clear selection</button>':''}
-   <div class="hint">Each tile removed uses 1 iron (free from any iron works, else the market). You can remove 1 or 2 tiles, of the same or different industries.</div></div>`}
-  else{const me=S.players[0],dot=t=>`<span class="rdot" style="background:${RCOL[t]||'#777'}"></span>`;
+   ${sel.length?'<button class="btn sm" data-a="devclear">Clear selection</button>':''}
+   <div class="hint">Each tile removed uses 1 iron (free from any iron works, else the market). Remove 1 or 2 tiles, of the same or different industries.</div></div>`}
+  else{const dot=t=>`<span class="rdot" style="background:${RCOL[t]||'#777'}"></span>`;
    const res=(pl,m)=>!pl||(!pl.takes.length&&!pl.market)?'':pl.market?`<span class="tg">${m} £${pl.cost}</span>`:`<span class="tg ok">${m} free</span>`;
    const row=(o,i)=>{let main='',tags='';
-    if(o.act==='build'){main=`${dot(o.town)}<b>${esc(o.town)}</b>${ui.btype?'':` · ${TNAME[o.type]} ${RM[TILES[o.type][o.li].l]}`}`;
+    if(o.act==='build'){main=ui.town?`${icon(o.type,TCOL[o.type])}<b>${TNAME[o.type]} ${RM[TILES[o.type][o.li].l]}</b>`:`${dot(o.town)}<b>${esc(o.town)}</b>${ui.btype?'':` · ${TNAME[o.type]} ${RM[TILES[o.type][o.li].l]}`}`;
      tags=(o.over?'<span class="tg warn">overbuild</span>':'')+(o.dbl?'<span class="tg warn">2 cards</span>':`<span class="tg">card: ${esc(cardName(me.hand[o.ci]))}</span>`)+res(o.cp,'coal')+res(o.ip,'iron')}
     else if(o.act==='link'||o.act==='rail2first'){const[a,b]=LINKS[o.i];main=`${dot(a)}${esc(a)} – ${dot(b)}${esc(b)}`;tags=res(o.cp,'coal')}
     else if(o.act==='link2'){const[a,b]=LINKS[o.i2];main=`then ${dot(a)}${esc(a)} – ${dot(b)}${esc(b)}`}
@@ -555,26 +615,25 @@ function renderBar(){
     return`<button class="opt orow" data-a="opt" data-v="${i}"><span class="om">${main}${tags?`<span class="tgs">${tags}</span>`:''}</span>${price}</button>`};
    let body='',msg='';
    if(ui.mode==='build'&&!ui.btype&&!ui.town){
-    msg='Build — <i>pick an industry, or tap a highlighted town</i>';
+    msg='Build — <i>pick an industry, or tap a town</i>';
     body=TYPES.map(t=>{const n=ui.base.filter(o=>o.type===t),li=curLv(me,t),towns=new Set(n.map(o=>o.town)).size;
      return`<button class="opt orow" data-a="btype" data-v="${t}" ${n.length?'':'disabled'} style="${n.length?'':'opacity:.4'}"><span class="om">${icon(t,TCOL[t])}<b>${TNAME[t]} ${li<0?'':RM[TILES[t][li].l]}</b></span><span class="pr2" style="font-size:14px">${n.length?`${towns} town${towns>1?'s':''}`:'—'}</span></button>`}).join('')}
    else{
     let os=ui.opts.map((o,i)=>[o,i]);if(ui.mode==='build'&&ui.town)os=os.filter(([o])=>o.town===ui.town);
     os.sort((x,y)=>(!!x[0].dbl-!!y[0].dbl)||(!!x[0].over-!!y[0].over)||(x[0].total-y[0].total));
-    msg=ui.mode==='build'?`Build ${ui.btype?TNAME[ui.btype]:''}${ui.town?' in '+esc(ui.town):''} — <i>${ui.town?'pick one':'tap a town on the map, or pick below'}</i>`:ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
-    body=os.map(([o,i])=>row(o,i)).join('')}
-   h=`<div class="prompt"><span class="msg">${msg}</span><button class="btn" data-a="cancel">Back</button></div><div class="opts">${body}</div>`}}
- const eb=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>`;
- const ng=S.over||bootBanner?'':`<button class="btn" style="flex:none" data-a="newask">${ui.confirmNew?'Tap again to start over':'New game'}</button>`;
- document.getElementById('bar').innerHTML=`<div class="barrow">${eb}<div style="flex:1;min-width:0">${h}</div>${ng}</div>`}
+    msg=ui.mode==='build'?(ui.town?'Build here':`Build ${TNAME[ui.btype]} — <i>tap a town, or pick below</i>`):ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
+    body=(ui.mode==='build'&&ui.town?townSheet(ui.town):'')+(os.map(([o,i])=>row(o,i)).join('')||'<div class="hint">Nothing you can build here right now.</div>')}
+   h=`<div class="prompt"><span class="msg">${msg}</span><button class="btn sm" data-a="cancel">Back</button></div>${ui.mode==='loan'?loanWarn():''}<div class="opts">${body}</div>`}}
+ document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again to restart':'New game'}</button>`}`;
+ document.getElementById('ctx').innerHTML=h;
+ document.getElementById('panel').className=h.includes('class="opts')?'listing':''}
+let tab='log',ppOpen=-1;
 function renderSide(){
- const pi=cur();let h='';
- h+=S.order.map((i,k)=>{const q=S.players[i];return`<div class="pp ${i===pi&&!S.over?'on':''}"><h3 style="background:${q.color}">${esc(q.name)}<span>${k+1}${['st','nd','rd','th'][k]}</span></h3>
- <div class="stats"><div><b>£${q.money}</b><small>money</small></div><div><b>${q.income>=0?'+':''}${q.income}</b><small>income</small></div><div><b>£${q.spent}</b><small>spent</small></div><div><b>${q.vp}</b><small>VP</small></div><div><b>${q.hand.length}</b><small>cards</small></div></div>
- <div class="next">${TYPES.map(t=>{const li=curLv(q,t);return li<0?'':`<span class="mt">${icon(t,TCOL[t])}${RM[TILES[t][li].l]}${TILES[t][li].e1?icon('canal','#5cc4ff'):TILES[t][li].e2?icon('rail','#d9c9a6'):''}</span>`}).join('')}</div></div>`}).join('');
- document.getElementById('side').innerHTML=h;h='';
- h+=`<h2 style="margin-top:0">Game log</h2><div class="log">${S.log.slice(0,70).map(l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`}).join('')}</div>`;
- h+=`<details><summary>How to play</summary><ul>
+ const pi=cur();
+ document.getElementById('side').innerHTML=`<div class="phead"><span>Turn order</span><div><span>money</span><span>income</span><span>spent</span><span>VP</span><span>cards</span></div></div>`+S.order.map((i,k)=>{const q=S.players[i];return`<div class="pp ${i===pi&&!S.over?'on':''}" data-a="pp" data-v="${i}"><h3 style="background:${q.color};color:${onColor(q.color)}">${esc(q.name)}<span>${k+1}</span></h3>
+ <div class="stats"><b>£${q.money}</b><b>${q.income>=0?'+':''}${q.income}</b><b>£${q.spent}</b><b class="vp">${q.vp}</b><b>${q.hand.length}</b></div>
+ ${ppOpen===i?`<div class="next"><span class="hint">Next tiles:</span>${TYPES.map(t=>{const li=curLv(q,t);return li<0?'':`<span class="mt">${icon(t,TCOL[t])}${RM[TILES[t][li].l]}${TILES[t][li].e1?icon('canal','#5cc4ff'):TILES[t][li].e2?icon('rail','#d9c9a6'):''}</span>`}).join('')}</div>`:''}</div>`}).join('');
+ const body=tab==='log'?S.log.slice(0,80).map(l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`}).join(''):`<ul>
 <li>Two eras (canal, then rail) of 8 rounds. Canal round 1 gives 1 action; every other round gives 2. Every action discards a card, and you refill to 8.</li>
 <li><b>Build</b>: a town card builds in that town, even off your network; an industry card builds that industry in a town on your network (anywhere if you have nothing on the board). With 2 actions left you can discard any 2 cards to build anything anywhere. Canal era: one tile per town per player.</li>
 <li>Single-icon spaces fill before dual spaces. You can overbuild your own tiles with a higher level, and anyone's coal mine or iron works once no cubes of that type are left anywhere.</li>
@@ -586,27 +645,30 @@ function renderSide(){
 <li><b>Develop</b> removes 1–2 of your lowest tiles for 1 iron each. Level I tiles can't be built in the rail era and leave the board after canal scoring; shipyard 0 can never be built.</li>
 <li>Scoring each era: flipped tiles' VP; each link scores 1 per flipped tile in both towns (Blackpool, Southport, Northwich and the external markets count 2). End of game: 1 VP per £10.</li>
 <li>After your last action you can review the board, then <b>End turn</b>. <b>Undo</b> takes back your last action; <b>Restart turn</b> takes back the whole turn — until you end it.</li>
-<li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul></details>
-`;
- document.getElementById('log').innerHTML=h}
+<li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul>`;
+ document.getElementById('log').innerHTML=`<div class="tabs"><button class="${tab==='log'?'on':''}" data-a="tab" data-v="log">Game log</button><button class="${tab==='rules'?'on':''}" data-a="tab" data-v="rules">How to play</button></div><div class="log">${body}</div>`}
 let matOpen=false;try{matOpen=localStorage.getItem('cc_matopen')==='1'}catch(e){}
-document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='indd'){matOpen=e.target.open;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}}},true);
 function renderMat(){
- const me=S.players[0],pick=!S.over&&cur()===0&&ui.pending;
- let m=`<div class="ind-mat"><div></div>${[1,2,3,4].map(()=>'<div></div>').join('')}`;m='<div class="ind-mat">';
+ const me=S.players[0],pick=!S.over&&!bootBanner&&cur()===0&&ui.pending;
+ let m='<div class="ind-mat">';
  for(const t of TYPES){const li0=curLv(me,t);m+=`<div class="lab">${icon(t,TCOL[t])}${TNAME[t]}</div>`;
   const L=TILES[t];for(let k=0;k<4;k++){const d=L[k];if(!d){m+='<div></div>';continue}
    const left=me.tiles[t][k];const res=[d.coal?d.coal+' coal':'',d.iron?d.iron+' iron':''].filter(Boolean).join(' ');
-   m+=`<div class="it ${k===li0?'cur':''} ${left?'':'gone'}" title="${d.e1?'canal era only':d.e2?'rail era only':''}"><b>${RM[d.l]}</b> ×${left}${eraBadge(d)}${d.nb?'<br>develop away':`<br>£${d.cost}${res?'+'+res.replace(' coal','c').replace(' iron','i'):''} ★${d.vp} +${d.inc}`}</div>`}}
+   m+=`<div class="it ${k===li0?'cur':''} ${left?'':'gone'}"><b>${RM[d.l]}</b> ×${left}${eraBadge(d)}${d.nb?'<br>develop away':`<br>£${d.cost}${res?'+'+res.replace(' coal','c').replace(' iron','i'):''} ★${d.vp} +${d.inc}`}</div>`}}
  m+='</div>';
- const h=`<div class="row"><div><h2 style="margin-top:2px">${pick?'Tap a card to discard':'Your hand'}</h2><div class="hint rleg" style="margin:-2px 0 6px">${Object.entries(REGIONS).map(([n,r])=>`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r.c};margin:0 3px 0 8px;vertical-align:-1px"></span>${n}`).join('')}</div><div class="hand">${me.hand.map((c,i)=>cardHtml(c,i,pick)).join('')||'<span class="hint">No cards — wait for the next era.</span>'}</div></div></div>`;
- document.getElementById('mat').innerHTML=h;
+ document.getElementById('mat').innerHTML=`<h2 class="${pick?'act':''}">${pick?'Tap a card to discard':'Your hand'}</h2><div class="hand">${me.hand.map((c,i)=>cardHtml(c,i,pick,pick&&i===ui.sug)).join('')||'<span class="hint" style="grid-column:1/-1">No cards — wait for the next era.</span>'}</div>`;
  const pop=document.getElementById('indpop');
- pop.innerHTML=matOpen?`<div class="iphead"><b>Your industries</b><span class="hint">cost · ★ VP · + income spaces; c = coal, i = iron</span><button class="btn" data-a="indtoggle">Close</button></div>${m}`:'';
+ pop.innerHTML=matOpen?`<div class="iphead"><b>Your industries</b><span class="hint">cost · ★ VP · + income spaces; c = coal, i = iron</span><button class="btn sm" data-a="indtoggle">Close</button></div>${m}`:'';
  pop.style.display=matOpen?'block':'none';
  if(matOpen)requestAnimationFrame(()=>{const b=document.querySelector('#map [data-a=indtoggle]');if(!b)return;const r=b.getBoundingClientRect();
   pop.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-pop.offsetHeight-8))+'px';pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth,innerWidth-pop.offsetWidth-8))+'px'})}
-function render(){if(!S)return;requestAnimationFrame(()=>{const b=document.getElementById('bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')});if(cur()!==0||S.over)all=null;renderMap();renderBar();renderMat();renderSide()}
+function renderModal(){const m=document.getElementById('modal'),sm=S.summary;let h='';
+ if(sm&&!ui.hideSum&&!bootBanner){const rk=sm.final?ranking():[...S.players].sort((a,b)=>b.vp-a.vp);
+  h=`<div class="sheet ${sm.final?'over':''}">${sm.final?`<b class="win">${winnerText()}</b>`:''}<h1>${sm.title}</h1><div class="hint">${sm.final?'Rail-era points, plus 1 VP per £10 left.':'Canals and level I tiles now leave the board. Level II and higher tiles stay and can score again.'}</div>
+  <table><tr><th>Player</th><th>Links</th><th>Tiles</th>${sm.final?'<th>Cash</th>':''}<th>This era</th><th>Total VP</th></tr>${rk.map(q=>{const r=sm.rows[S.players.indexOf(q)];return`<tr><td><span class="chip" style="background:${q.color}"></span>${esc(q.name)}</td><td>${r.links}</td><td>${r.tiles}</td>${sm.final?`<td>${r.cash}</td>`:''}<td>+${r.links+r.tiles+r.cash}</td><td class="tot">${q.vp}</td></tr>`}).join('')}</table>
+  <div class="urow">${sm.final?'<button class="btn" data-a="sumhide">View board</button><button class="btn go" data-a="new">Play again</button>':'<button class="btn go big" data-a="dismiss">Start the rail era</button>'}</div></div>`}
+ m.innerHTML=h;m.style.display=h?'flex':'none'}
+function render(){if(!S)return;if(cur()!==0||S.over)all=null;renderBar();renderMap();renderMat();renderSide();renderModal()}
 
 /* ---------- input ---------- */
 const reset=()=>{ui={mode:null,opts:[],pending:null,town:null,picked:[]}};
@@ -615,8 +677,20 @@ document.addEventListener('click',e=>{
  if(a==='new'){bootBanner=false;newGame();return}
  if(a==='newask'){if(ui.confirmNew){bootBanner=false;newGame()}else{ui.confirmNew=true;render();clearTimeout(window._nc);window._nc=setTimeout(()=>{ui.confirmNew=false;render()},4000)}return}
  if(a==='indtoggle'){matOpen=!matOpen;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}render();return}
- if(a==='cont'){bootBanner=false;render();if(!S.over&&S.players[cur()].bot)timer=setTimeout(botStep,750);return}
- if(!S||S.over||cur()!==0)return;
+ if(a==='cont'){bootBanner=false;render();if(!S.over&&!S.summary&&S.players[cur()].bot){clearTimeout(timer);timer=setTimeout(botStep,750)}return}
+ if(a==='tab'){tab=v;render();return}
+ if(a==='pp'){ppOpen=ppOpen===+v?-1:+v;render();return}
+ if(a==='sumhide'){ui.hideSum=true;render();return}
+ if(a==='sumshow'){ui.hideSum=false;render();return}
+ if(a==='dismiss'){S.summary=null;startTurn();return}
+ if(a==='insclose'){ui.inspect=null;render();return}
+ if(!S||bootBanner)return;
+ if(a==='town'){const my=!S.over&&cur()===0&&!S.awaitEnd;
+  if(my&&ui.pending)return;
+  if(my&&!ui.mode){if(!all)all=allOptions(0);if(all.build.some(o=>o.town===v)){matOpen=false;ui={mode:'build',opts:all.build,base:all.build,btype:null,pending:null,town:v,picked:[],devSel:[],fromMap:true};render();return}}
+  if(my&&ui.mode==='build'){if(!ui.opts.some(o=>o.town===v)&&ui.base.some(o=>o.town===v)){ui.btype=null;ui.opts=ui.base}ui.town=v;render();return}
+  if(!my||!ui.mode){ui.inspect=ui.inspect===v?null:v;render()}return}
+ if(S.over||cur()!==0)return;
  if(a==='undo'){undo();return}
  if(a==='restart'){restartTurn();return}
  if(a==='endturn'){S.awaitEnd=false;all=null;endTurn();return}
@@ -633,17 +707,17 @@ document.addEventListener('click',e=>{
  else if(a==='devpick'){ui.devSel=[...(ui.devSel||[]),v];if(ui.devSel.length===2){const key=ts=>[...ts].sort((x,y)=>TYPES.indexOf(x)-TYPES.indexOf(y)).join('+');const o=ui.opts.find(o=>key(o.types)===key(ui.devSel));if(o)ui.pending=o;else ui.devSel.pop()}}
  else if(a==='devone'){const o=ui.opts.find(o=>o.types.length===1&&o.types[0]===ui.devSel[0]);if(o)ui.pending=o}
  else if(a==='devclear'){ui.devSel=[]}
- else if(a==='town'){ui.town=v}
  else if(a==='linkpick'){const o=ui.opts.find(x=>(ui.mode==='rail2b'?x.i2:x.i)===+v);if(o&&pickOpt(o))return}
- else if(a==='cancel'){if(ui.mode==='build'&&!ui.pending&&(ui.town||ui.btype)){if(ui.town)ui.town=null;else{ui.btype=null;ui.opts=ui.base}}else if(ui.mode==='develop'&&!ui.pending&&(ui.devSel||[]).length){ui.devSel=[]}else if(ui.pending&&ui.mode==='develop'){ui={...ui,pending:null,picked:[],devSel:[]}}else if(ui.pending&&ui.mode!=='pass'&&!(ui.mode==='loan'&&ui.opts.length===1)){ui={...ui,pending:null,picked:[]}}else reset()}
+ else if(a==='cancel'){if(ui.pending&&ui.mode==='develop'){ui={...ui,pending:null,picked:[],devSel:[]}}else if(ui.pending&&ui.mode!=='pass'&&!(ui.mode==='loan'&&ui.opts.length===1)){ui={...ui,pending:null,picked:[]}}
+  else if(ui.mode==='build'&&ui.fromMap)reset();
+  else if(ui.mode==='build'&&(ui.town||ui.btype)){if(ui.town)ui.town=null;else{ui.btype=null;ui.opts=ui.base}}else if(ui.mode==='develop'&&(ui.devSel||[]).length){ui.devSel=[]}else reset()}
  render()});
 
 /* ---------- boot ---------- */
 const saved=load();
 if(saved&&!saved.over&&saved.players){S=saved;tidyNames();try{const u=JSON.parse(localStorage.getItem(SAVE+'_undo'));if(u&&Array.isArray(u.hist)){U.hist=u.hist;U.start=u.start}}catch(e){}
  if(!U.start&&!S.players[cur()].bot&&!S.awaitEnd){U.start=JSON.stringify(S);U.hist=U.hist||[]}
- bootBanner=true;render(); // (games saved before undo existed get their restart point where they resume)
- document.querySelector('#bar .barrow > div:last-child').innerHTML=`<div class="prompt"><span class="msg">A saved game was found.</span><button class="btn go" data-a="cont">Continue</button><button class="btn" data-a="new">New game</button></div>`}
+ bootBanner=true;render()}
 else newGame();
 }
 </script>
