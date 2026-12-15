@@ -39,11 +39,16 @@ html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-se
 #panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
 #bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 6px}
 #side{flex:none;padding:0 10px 8px}
-#ctx{flex:none;display:flex;flex-direction:column;min-height:0;padding:9px 10px;background:#14181d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#ctx{flex:1;display:flex;flex-direction:column;min-height:0;padding:9px 10px;background:#14181d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #mat{flex:none;padding:8px 10px 4px}
-#log{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px 8px}
-#panel.listing #log,#panel.listing #mat{display:none}#panel.listing #ctx{flex:1}
-@media (max-width:900px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:58vh auto;height:auto}#panel{border-left:0;border-top:1px solid var(--line)}#log{min-height:280px}.log{max-height:50vh}.opts{max-height:46vh}}
+#panel.listing #mat{display:none}
+#ltabs{position:absolute;left:4px;top:26%;display:flex;flex-direction:column;gap:8px;z-index:21}
+#ltabs button{writing-mode:vertical-rl;min-width:40px;min-height:74px;padding:8px 4px;border-radius:8px;border:1px solid #3b4450;background:#1a1e24e6;color:var(--ink);font-weight:700;font-size:14px}#ltabs button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+#tick{position:absolute;left:4px;bottom:6px;width:17%;max-width:190px;min-width:120px;z-index:5;font-size:12px;line-height:1.25;color:#c9d1db;background:#10141acc;border:1px solid #2e353f;border-radius:8px;padding:5px 7px;cursor:pointer}
+#tick b{display:block;font-size:11px;color:var(--mute);margin-bottom:2px}#tick p{margin:0 0 3px;padding-left:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#log{position:absolute;left:0;top:0;bottom:0;width:min(340px,80%);z-index:20;display:none;flex-direction:column;padding:8px 10px 8px 52px;background:#1a1e24f5;border-right:1px solid #3b4450;box-shadow:8px 0 30px #000a}
+#log.open{display:flex}
+@media (max-width:900px),(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:58vh auto;height:auto}#panel{border-left:0;border-top:1px solid var(--line)}.opts{max-height:46vh}}
 .eraB{flex:1;display:flex;align-items:center;gap:8px;border-radius:8px;padding:4px 12px 4px 9px;color:#fff;box-shadow:inset 0 0 0 1px #fff3}.eraB.cn{background:#1f6d9e}.eraB.rl{background:#7a5a2c}
 .eraB svg{width:22px;height:22px}.eraB small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.9}.eraB b{display:block;font-size:18px;line-height:1.1}
 .prompt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -100,13 +105,12 @@ button.cardf{cursor:pointer;box-shadow:0 0 0 2px #e8a51466,0 2px 6px #0007}butto
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 <div id="app">
-  <div id="boardWrap"><svg id="map" viewBox="0 0 1010 940" role="img" aria-label="Game board: Lancashire towns, links, industries and markets"></svg></div>
+  <div id="boardWrap"><svg id="map" viewBox="0 0 1010 940" role="img" aria-label="Game board: Lancashire towns, links, industries and markets"></svg><div id="ltabs"></div><div id="tick" data-a="tab" data-v="log"></div><div id="log"></div></div>
   <div id="panel">
     <div id="bar"></div>
     <div id="side"></div>
     <div id="ctx"><div class="prompt"><span class="msg">Loading…</span></div></div>
     <div id="mat"></div>
-    <div id="log"></div>
   </div>
   <div id="indpop" style="display:none"></div>
   <div id="modal"></div>
@@ -544,10 +548,9 @@ function renderMap(){
    r+=`<rect x="832" y="${y}" width="168" height="26" rx="5" fill="${ri%2?'#1c2128':'#20262e'}" stroke="#2e353f"/><text x="852" y="${y+18}" class="rl">£${pr}</text>`;
    idx.forEach((j,k)=>{const f=j>=N-c,x=880+k*26;r+=`<rect x="${x}" y="${y+5}" width="16" height="16" rx="3" fill="${f?cc:'none'}" stroke="${f?'#fff8':'#4b5562'}" stroke-width="1.5"${f?'':' stroke-dasharray="3 2"'}/>`})});
   return r+`<text x="916" y="${y0+24+prices.length*30+12}" class="sm">empty market: £5 a cube</text>`};
- {const me=S.players[0];h+=`<g data-a="indtoggle" style="cursor:pointer"><rect x="832" y="84" width="168" height="34" rx="8" fill="${matOpen?'#e8a514':'#2a3038'}" stroke="#e8a514" stroke-width="1.5"/><text x="916" y="101" class="ib" style="fill:${matOpen?'#111':'#ffd98a'}">${matOpen?'▾':'▸'} Your industries</text><text x="916" y="113" class="sm" style="fill:${matOpen?'#222':'#aab3bf'}">next: ${TYPES.map(t=>{const li=curLv(me,t);return li<0?'–':TABBR[t]+RM[TILES[t][li].l]}).join(' ')}</text></g>`}
- h+=mtable('coal',NC,COALP,142,'COAL MARKET','#d8dbe0');
- h+=mtable('iron',NI,IRONP,326,'IRON MARKET','#e07a2a');
- {const y0=542;h+=`<text x="916" y="${y0}" class="mh">DISTANT COTTON</text><text x="916" y="${y0+15}" class="sm">income bonus per sale</text>`;
+ h+=mtable('coal',NC,COALP,100,'COAL MARKET','#d8dbe0');
+ h+=mtable('iron',NI,IRONP,284,'IRON MARKET','#e07a2a');
+ {const y0=500;h+=`<text x="916" y="${y0}" class="mh">DISTANT COTTON</text><text x="916" y="${y0+15}" class="sm">income bonus per sale</text>`;
   const rows=[[3,[0,1,2]],[2,[3,4,5]],[1,[6,7,8]],[0,[9,10]],['X',[11]]];
   rows.forEach(([v,ks],ri)=>{const y=y0+24+ri*30;
    h+=`<rect x="832" y="${y}" width="168" height="26" rx="5" fill="${v==='X'?'#3a1c1c':ri%2?'#1c2128':'#20262e'}" stroke="#2e353f"/><text x="852" y="${y+18}" class="rl">${v==='X'?'X':'+'+v}</text>`;
@@ -555,6 +558,8 @@ function renderMap(){
     h+=`<circle cx="${x}" cy="${y+13}" r="${on?10:8}" fill="${on?'#2f63b3':past?'#2a2f37':'none'}" stroke="${on?'#fff':v==='X'?'#c25050':'#4b5562'}" stroke-width="${on?2.5:1.5}"/>`});
    if(v==='X')h+=`<text x="${888+22}" y="${y+18}" class="sm" style="text-anchor:start">closed</text>`});
   h+=`<text x="916" y="${y0+24+5*30+14}" class="sm">${S.dcm.tiles.length} market tiles left</text>`}
+ {const me=S.players[0],y=716;h+=`<g data-a="indtoggle" style="cursor:pointer"><rect x="832" y="${y}" width="168" height="92" rx="10" fill="${matOpen?'#e8a514':'#2a3038'}" stroke="#e8a514" stroke-width="2"/><text x="916" y="${y+26}" class="ib" style="font-size:17px;fill:${matOpen?'#111':'#ffd98a'}">${matOpen?'▾':'▸'} Your industries</text><text x="916" y="${y+44}" class="sm" style="fill:${matOpen?'#222':'#aab3bf'}">next tile of each type</text>`
+  +TYPES.map((t,k)=>{const li=curLv(me,t),x=840+k*32;return icon(t,matOpen?TCOLD[t]:TCOL[t],x,y+54,15)+`<text x="${x+16}" y="${y+67}" class="lv" style="font-size:11px;fill:${matOpen?'#111':'#fff'}">${li<0?'–':RM[TILES[t][li].l]}</text>`}).join('')+'</g>'}
  h+=`<style>.tn{font:700 15px system-ui,sans-serif;text-anchor:middle;fill:#efe7d4}.ib{font:800 14px system-ui,sans-serif;text-anchor:middle}.own{font:900 13px system-ui,sans-serif;text-anchor:middle}.ext{font:800 13.5px system-ui,sans-serif;text-anchor:middle;fill:#cfe6f3;letter-spacing:.06em}.lv{font:800 10px system-ui,sans-serif;fill:#fff}.vp{font:800 9.5px system-ui,sans-serif;text-anchor:middle;fill:#111}.mh{font:800 13px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6;letter-spacing:.08em}.sm{font:500 12.5px system-ui,sans-serif;text-anchor:middle;fill:#8e97a3}.rn{font:700 13px system-ui,sans-serif;text-anchor:middle}.rl{font:800 14px system-ui,sans-serif;text-anchor:middle;fill:#e8e3d8}.pr{font:700 12.5px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6}</style>`;
  document.getElementById('map').innerHTML=h;S.recent=[]}
 const eraBadge=d=>d.e1?`<span class="eb c" title="Canal era only">${icon('canal','#e3f5ff')}canal</span>`:d.e2?`<span class="eb r" title="Rail era only">${icon('rail','#fff4df')}rail</span>`:'';
@@ -627,13 +632,18 @@ function renderBar(){
  document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again to restart':'New game'}</button>`}`;
  document.getElementById('ctx').innerHTML=h;
  document.getElementById('panel').className=h.includes('class="opts')?'listing':''}
-let tab='log',ppOpen=-1;
+let drawer=null,ppOpen=-1;
 function renderSide(){
  const pi=cur();
  document.getElementById('side').innerHTML=`<div class="phead"><span>Turn order</span><div><span>money</span><span>income</span><span>spent</span><span>VP</span><span>cards</span></div></div>`+S.order.map((i,k)=>{const q=S.players[i];return`<div class="pp ${i===pi&&!S.over?'on':''}" data-a="pp" data-v="${i}"><h3 style="background:${q.color};color:${onColor(q.color)}">${esc(q.name)}<span>${k+1}</span></h3>
  <div class="stats"><b>£${q.money}</b><b>${q.income>=0?'+':''}${q.income}</b><b>£${q.spent}</b><b class="vp">${q.vp}</b><b>${q.hand.length}</b></div>
  ${ppOpen===i?`<div class="next"><span class="hint">Next tiles:</span>${TYPES.map(t=>{const li=curLv(q,t);return li<0?'':`<span class="mt">${icon(t,TCOL[t])}${RM[TILES[t][li].l]}${TILES[t][li].e1?icon('canal','#5cc4ff'):TILES[t][li].e2?icon('rail','#d9c9a6'):''}</span>`}).join('')}</div>`:''}</div>`}).join('');
- const body=tab==='log'?S.log.slice(0,80).map(l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`}).join(''):`<ul>
+ const ent=l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`};
+ document.getElementById('ltabs').innerHTML=`<button class="${drawer==='log'?'on':''}" data-a="tab" data-v="log">Game log</button><button class="${drawer==='rules'?'on':''}" data-a="tab" data-v="rules">How to play</button>`;
+ const tk=document.getElementById('tick');tk.style.display=drawer?'none':'block';
+ tk.innerHTML='<b>Latest</b>'+S.log.slice(0,3).map(l=>`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`).join('');
+ const lg=document.getElementById('log');lg.className=drawer?'open':'';
+ lg.innerHTML=`<div class="prompt" style="margin-bottom:6px"><span class="msg">${drawer==='rules'?'How to play':'Game log'}</span><button class="btn sm" data-a="tab" data-v="${drawer||'log'}">Close</button></div><div class="log">${drawer==='rules'?`<ul>
 <li>Two eras (canal, then rail) of 8 rounds. Canal round 1 gives 1 action; every other round gives 2. Every action discards a card, and you refill to 8.</li>
 <li><b>Build</b>: a town card builds in that town, even off your network; an industry card builds that industry in a town on your network (anywhere if you have nothing on the board). With 2 actions left you can discard any 2 cards to build anything anywhere. Canal era: one tile per town per player.</li>
 <li>Single-icon spaces fill before dual spaces. You can overbuild your own tiles with a higher level, and anyone's coal mine or iron works once no cubes of that type are left anywhere.</li>
@@ -645,8 +655,7 @@ function renderSide(){
 <li><b>Develop</b> removes 1–2 of your lowest tiles for 1 iron each. Level I tiles can't be built in the rail era and leave the board after canal scoring; shipyard 0 can never be built.</li>
 <li>Scoring each era: flipped tiles' VP; each link scores 1 per flipped tile in both towns (Blackpool, Southport, Northwich and the external markets count 2). End of game: 1 VP per £10.</li>
 <li>After your last action you can review the board, then <b>End turn</b>. <b>Undo</b> takes back your last action; <b>Restart turn</b> takes back the whole turn — until you end it.</li>
-<li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul>`;
- document.getElementById('log').innerHTML=`<div class="tabs"><button class="${tab==='log'?'on':''}" data-a="tab" data-v="log">Game log</button><button class="${tab==='rules'?'on':''}" data-a="tab" data-v="rules">How to play</button></div><div class="log">${body}</div>`}
+<li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul>`:S.log.slice(0,100).map(ent).join('')}</div>`}
 let matOpen=false;try{matOpen=localStorage.getItem('cc_matopen')==='1'}catch(e){}
 function renderMat(){
  const me=S.players[0],pick=!S.over&&!bootBanner&&cur()===0&&ui.pending;
@@ -661,7 +670,7 @@ function renderMat(){
  pop.innerHTML=matOpen?`<div class="iphead"><b>Your industries</b><span class="hint">cost · ★ VP · + income spaces; c = coal, i = iron</span><button class="btn sm" data-a="indtoggle">Close</button></div>${m}`:'';
  pop.style.display=matOpen?'block':'none';
  if(matOpen)requestAnimationFrame(()=>{const b=document.querySelector('#map [data-a=indtoggle]');if(!b)return;const r=b.getBoundingClientRect();
-  pop.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-pop.offsetHeight-8))+'px';pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth,innerWidth-pop.offsetWidth-8))+'px'})}
+  pop.style.top=Math.max(8,r.top-pop.offsetHeight-8)+'px';pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth,innerWidth-pop.offsetWidth-8))+'px'})}
 function renderModal(){const m=document.getElementById('modal'),sm=S.summary;let h='';
  if(sm&&!ui.hideSum&&!bootBanner){const rk=sm.final?ranking():[...S.players].sort((a,b)=>b.vp-a.vp);
   h=`<div class="sheet ${sm.final?'over':''}">${sm.final?`<b class="win">${winnerText()}</b>`:''}<h1>${sm.title}</h1><div class="hint">${sm.final?'Rail-era points, plus 1 VP per £10 left.':'Canals and level I tiles now leave the board. Level II and higher tiles stay and can score again.'}</div>
@@ -678,7 +687,7 @@ document.addEventListener('click',e=>{
  if(a==='newask'){if(ui.confirmNew){bootBanner=false;newGame()}else{ui.confirmNew=true;render();clearTimeout(window._nc);window._nc=setTimeout(()=>{ui.confirmNew=false;render()},4000)}return}
  if(a==='indtoggle'){matOpen=!matOpen;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}render();return}
  if(a==='cont'){bootBanner=false;render();if(!S.over&&!S.summary&&S.players[cur()].bot){clearTimeout(timer);timer=setTimeout(botStep,750)}return}
- if(a==='tab'){tab=v;render();return}
+ if(a==='tab'){drawer=drawer===v?null:v;render();return}
  if(a==='pp'){ppOpen=ppOpen===+v?-1:+v;render();return}
  if(a==='sumhide'){ui.hideSum=true;render();return}
  if(a==='sumshow'){ui.hideSum=false;render();return}
