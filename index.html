@@ -43,7 +43,7 @@ html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-se
 #mat{flex:none;padding:8px 10px 4px}
 #panel.listing #mat{display:none}
 #ltabs{position:absolute;left:4px;top:26%;display:flex;flex-direction:column;gap:8px;z-index:21}
-#ltabs button{writing-mode:vertical-rl;min-width:40px;min-height:74px;padding:8px 4px;border-radius:8px;border:1px solid #3b4450;background:#1a1e24e6;color:var(--ink);font-weight:700;font-size:14px}#ltabs button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+#ltabs button{writing-mode:vertical-rl;min-width:40px;min-height:64px;padding:8px 4px;border-radius:8px;border:1px solid #3b4450;background:#1a1e24e6;color:var(--ink);font-weight:700;font-size:14px}#ltabs button.on{background:var(--accent);color:#111;border-color:var(--accent)}
 #tick{position:absolute;left:4px;bottom:6px;width:17%;max-width:190px;min-width:120px;z-index:5;font-size:12px;line-height:1.25;color:#c9d1db;background:#10141acc;border:1px solid #2e353f;border-radius:8px;padding:5px 7px;cursor:pointer}
 #tick b{display:block;font-size:11px;color:var(--mute);margin-bottom:2px}#tick p{margin:0 0 3px;padding-left:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #log{position:absolute;left:0;top:0;bottom:0;width:min(340px,80%);z-index:20;display:none;flex-direction:column;padding:8px 10px 8px 52px;background:#1a1e24f5;border-right:1px solid #3b4450;box-shadow:8px 0 30px #000a}
@@ -58,7 +58,8 @@ html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-se
 .btn.go{background:#2f63b3;border-color:#3d74c8;color:#fff}.btn.sm{min-height:40px;font-size:14.5px;padding:4px 10px}.btn.big{min-height:52px;font-size:18px;width:100%}
 .acts{display:grid;gap:6px;margin-top:8px}.acts .btn{min-height:48px;padding:4px}
 .lw{margin-top:8px;padding:8px 10px;border-radius:8px;background:#e8a51429;border:1px solid #e8a514;color:#ffd98a;font-size:15px}.lw b{color:#fff}.lwb{font-size:12px;font-weight:800;background:#e8a514;color:#111;border-radius:8px;padding:0 6px}
-.tips{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;padding:8px 10px;border-radius:8px;background:#5cc4ff14;border:1px solid #2f6f96;font-size:14.5px;line-height:1.35}.tips>b{color:#9fdcff;font-size:13px}.tips p{margin:5px 0 0;padding-left:9px;border-left:3px solid #5cc4ff}.tips p.adv{border-color:var(--accent)}.tips p.hintm{border-color:#9be3b8;background:#2a8a5226;padding:6px 9px;border-radius:0 6px 6px 0}.tips .btn{margin:6px 0 2px;width:100%}#bar .btn.sm{font-size:13.5px;padding:4px 8px;white-space:nowrap}.eraB b{white-space:nowrap}.btn.tipon{border-color:#5cc4ff;color:#9fdcff}
+.tlv{display:flex;gap:6px;margin-bottom:8px}.tlv button{flex:1;min-height:40px;border-radius:8px;border:1px solid #3b4450;background:var(--panel2);color:var(--mute);font-weight:700;font-size:15px}.tlv button.on{background:#2f63b3;border-color:#3d74c8;color:#fff}
+.tips{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:15px;line-height:1.4}.tips p{margin:0 0 9px!important}.tips>b{color:#9fdcff;font-size:13px}.tips p{margin:5px 0 0;padding-left:9px;border-left:3px solid #5cc4ff}.tips p.adv{border-color:var(--accent)}.tips p.hintm{border-color:#9be3b8;background:#2a8a5226;padding:6px 9px;border-radius:0 6px 6px 0}.tips .btn{margin:6px 0 2px;width:100%}#bar .btn.sm{font-size:13.5px;padding:4px 8px;white-space:nowrap}.eraB b{white-space:nowrap}.btn.tipon{border-color:#5cc4ff;color:#9fdcff}
 button.cardf.look{box-shadow:0 2px 6px #0007}
 .urow{display:flex;gap:6px;margin-top:6px}.urow .btn{flex:1}
 .last{margin-top:6px;font-size:14.5px;color:#c9d1db;border-left:3px solid var(--line);padding-left:8px}
@@ -584,8 +585,8 @@ function townSheet(name){const T=TOWNS[name],rc=RCOL[name]||'#3a414b';
   const d=def(t),q=S.players[t.owner];
   return`<div class="ts"><span class="chip" style="background:${q.color}"></span><span><b>${TNAME[t.type]} ${RM[d.l]}</b> · ${esc(q.name)} · ${t.flipped?`flipped, ★${d.vp} VP`:t.cubes?`${t.cubes} ${t.type} left`:'not flipped yet'}</span></div>`}).join('')}
 const winnerText=()=>{const w=ranking()[0];return w.bot?esc(w.name)+' wins.':'You win!'};
-let tipLv=1;try{const v=localStorage.getItem('cc_tips');if(v!==null)tipLv=+v}catch(e){}
-function tipList(){const me=S.players[0],R1=8-S.round,T=[],A=[],mine=S.tiles.filter(t=>t.owner===0),era=S.era===1?'canal':'rail';
+let tipLv=1;try{const v=localStorage.getItem('cc_tips');if(v!==null)tipLv=+v===2?2:1}catch(e){}
+function tipList(){const all=(!S.over&&cur()===0&&allCache())||allOptions(0),me=S.players[0],R1=8-S.round,T=[],A=[],mine=S.tiles.filter(t=>t.owner===0),era=S.era===1?'canal':'rail';
  const mills=mine.filter(t=>t.type==='cotton'&&!t.flipped),coalU=mine.filter(t=>t.type==='coal'&&!t.flipped&&!hasAccess(reach([t.town])));
  if(S.era===1&&S.round===1)T.push('This first round gives one action. Build something cheap that can flip, such as a coal mine or a cotton mill.');
  if(mills.length&&all.sell.length)T.push('You can <b>sell cotton</b> now. Selling flips your mill and the port, which scores VP and raises your income.');
@@ -610,8 +611,10 @@ function tipList(){const me=S.players[0],R1=8-S.round,T=[],A=[],mine=S.tiles.fil
  if(mills.length&&S.dcm.pos>=6)A.push('The distant cotton market is nearly closed. Sell through a port if you can.');
  A.push('Coal from a connected mine is free, even an opponent\'s, though each cube helps flip their tile. Iron is free from any iron works on the board.');
  return{T,A}}
-function tipBox(){if(!tipLv)return'';const{T,A}=tipList(),adv=tipLv===2;
- return`<div class="tips"><b>${adv?'Strategy tips':'Tips'}</b>${adv?(ui.hint?`<p class="hintm">Suggested move: <b>${esc(ui.hint)}</b></p>`:'<button class="btn sm" data-a="hint">Suggest a move</button>'):''}${T.slice(0,adv?2:3).map(x=>`<p>${x}</p>`).join('')}${adv?A.slice(0,3).map(x=>`<p class="adv">${x}</p>`).join(''):''}</div>`}
+const allCache=()=>all;
+function tipBox(){const{T,A}=tipList(),adv=tipLv===2,my=!S.over&&!bootBanner&&cur()===0&&!S.awaitEnd;
+ return`<div class="tlv"><button class="${adv?'':'on'}" data-a="tiplv" data-v="1">Basic</button><button class="${adv?'on':''}" data-a="tiplv" data-v="2">Advanced</button></div>
+ <div class="tips">${S.over?'<p>The game is over. Start a new game to get tips as you play.</p>':`${adv?(ui.hint?`<p class="hintm">Suggested move: <b>${esc(ui.hint)}</b></p>`:my&&!ui.pending?'<button class="btn sm" data-a="hint">Suggest a move</button>':'<p class="hintm">A suggested move is available on your turn.</p>'):''}${T.slice(0,adv?3:4).map(x=>`<p>${x}</p>`).join('')}${adv?A.slice(0,5).map(x=>`<p class="adv">${x}</p>`).join(''):''}`}</div>`}
 function loanWarn(){if(S.era!==2||S.round<2||S.round>4)return'';const n=5-S.round;
  return`<div class="lw">⚠ ${n===1?'<b>Last chance for loans.</b> Loans close after this round.':`<b>${n} rounds left to take a loan.</b> Loans close after round 4.`}</div>`}
 function renderBar(){
@@ -625,7 +628,7 @@ function renderBar(){
  else if(S.awaitEnd)h=`<div class="prompt"><span class="msg">Turn complete</span></div><div class="acts"><button class="btn go big" data-a="endturn">End turn</button></div>${undoRow}`;
  else{if(!all)all=allOptions(0);
   if(!ui.mode){const M=[['build','Build'],['link',S.era===1?'Canal':'Rail'],...(S.era===2?[['rail2','Rail ×2']]:[]),['sell','Sell'],['develop','Develop'],['loan','Loan'],['pass','Pass']];
-   h=`<div class="prompt"><span class="msg">Your turn <i>(${S.actionsLeft} left)</i></span><span class="hint">tap an action or a town</span></div>${loanWarn()}<div class="acts" style="grid-template-columns:repeat(${M.length>6?4:3},minmax(0,1fr))">${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='loan'&&loanWarn()?` <small class="lwb">${5-S.round===1?'last':5-S.round+' left'}</small>`:''}</button>`).join('')}</div>${undoRow}${tipBox()}`}
+   h=`<div class="prompt"><span class="msg">Your turn <i>(${S.actionsLeft} left)</i></span><span class="hint">tap an action or a town</span></div>${loanWarn()}<div class="acts" style="grid-template-columns:repeat(${M.length>6?4:3},minmax(0,1fr))">${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='loan'&&loanWarn()?` <small class="lwb">${5-S.round===1?'last':5-S.round+' left'}</small>`:''}</button>`).join('')}</div>${undoRow}`}
   else if(ui.pending){const o=ui.pending;let sb='';
    if(!o.dbl){const use=me.hand.map(c=>all.build.filter(b=>b.ci!==undefined&&cardKey(me.hand[b.ci])===cardKey(c)).length);ui.sug=use.indexOf(Math.min(...use));
     sb=`<div class="acts"><button class="btn go" data-a="card" data-v="${ui.sug}">Discard ${esc(cardName(me.hand[ui.sug]))} (suggested)</button></div>`}
@@ -664,7 +667,7 @@ function renderBar(){
     msg=ui.mode==='build'?(ui.cardSel!=null?`Builds with your <i>${esc(cardName(me.hand[ui.cardSel]))}</i> card${ui.town?' in '+esc(ui.town):''}`:ui.town?'Build here':`Build ${TNAME[ui.btype]} — <i>tap a town, or pick below</i>`):ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
     body=(ui.mode==='build'&&ui.town?townSheet(ui.town):'')+(os.map(([o,i])=>row(o,i)).join('')||`<div class="hint">${ui.cardSel!=null&&!ui.town?(me.hand[ui.cardSel].kind==='town'?'This card has no build right now: its town may be full, you may already have a tile there this era, or you may not be able to afford or supply the tile.':'This card has no build right now: it needs a free space of this industry in a town on your network, and the money and resources for your next tile.'):'Nothing you can build here right now.'}</div>`)}
    h=`<div class="prompt"><span class="msg">${msg}</span><button class="btn sm" data-a="cancel">Back</button></div>${ui.mode==='loan'?loanWarn():''}<div class="opts">${body}</div>`}}
- document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm ${tipLv?'tipon':''}" data-a="tips">Tips: ${['Off','Basic','Advanced'][tipLv]}</button><button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again':'New'}</button>`}`;
+ document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again to restart':'New game'}</button>`}`;
  document.getElementById('ctx').innerHTML=h;
  document.getElementById('panel').className=h.includes('class="opts')&&ui.cardSel==null?'listing':''}
 let drawer=null,ppOpen=-1;
@@ -674,11 +677,11 @@ function renderSide(){
  <div class="stats"><b>£${q.money}</b><b>${q.income>=0?'+':''}${q.income}</b><b>£${q.spent}</b><b class="vp">${q.vp}</b><b>${q.hand.length}</b></div>
  ${ppOpen===i?`<div class="next"><span class="hint">Next tiles:</span>${TYPES.map(t=>{const li=curLv(q,t);return li<0?'':`<span class="mt">${icon(t,TCOL[t])}${RM[TILES[t][li].l]}${TILES[t][li].e1?icon('canal','#5cc4ff'):TILES[t][li].e2?icon('rail','#d9c9a6'):''}</span>`}).join('')}</div>`:''}</div>`}).join('');
  const ent=l=>{const k=/^Round \d+ begins|era begins/.test(l.m)?'rh':/era scoring|Game over/.test(l.m)?'rs':'';return k?`<p class="${k}">${esc(l.m)}</p>`:`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`};
- document.getElementById('ltabs').innerHTML=`<button class="${drawer==='log'?'on':''}" data-a="tab" data-v="log">Game log</button><button class="${drawer==='rules'?'on':''}" data-a="tab" data-v="rules">How to play</button>`;
+ document.getElementById('ltabs').innerHTML=`<button class="${drawer==='log'?'on':''}" data-a="tab" data-v="log">Game log</button><button class="${drawer==='rules'?'on':''}" data-a="tab" data-v="rules">How to play</button><button class="${drawer==='tips'?'on':''}" data-a="tab" data-v="tips">Tips</button>`;
  const tk=document.getElementById('tick');tk.style.display=drawer?'none':'block';
  tk.innerHTML='<b>Latest</b>'+S.log.slice(0,3).map(l=>`<p style="border-left:3px solid ${l.c}">${esc(l.m)}</p>`).join('');
  const lg=document.getElementById('log');lg.className=drawer?'open':'';
- lg.innerHTML=`<div class="prompt" style="margin-bottom:6px"><span class="msg">${drawer==='rules'?'How to play':'Game log'}</span><button class="btn sm" data-a="tab" data-v="${drawer||'log'}">Close</button></div><div class="log">${drawer==='rules'?`<ul>
+ lg.innerHTML=`<div class="prompt" style="margin-bottom:6px"><span class="msg">${drawer==='rules'?'How to play':drawer==='tips'?'Tips':'Game log'}</span><button class="btn sm" data-a="tab" data-v="${drawer||'log'}">Close</button></div>${drawer==='tips'?tipBox():''}<div class="log" style="${drawer==='tips'?'display:none':''}">${drawer==='rules'?`<ul>
 <li>Two eras (canal, then rail) of 8 rounds. Canal round 1 gives 1 action; every other round gives 2. Every action discards a card, and you refill to 8.</li>
 <li><b>Build</b>: a town card builds in that town, even off your network; an industry card builds that industry in a town on your network (anywhere if you have nothing on the board). With 2 actions left you can discard any 2 cards to build anything anywhere. Canal era: one tile per town per player.</li>
 <li>Single-icon spaces fill before dual spaces. You can overbuild your own tiles with a higher level, and anyone's coal mine or iron works once no cubes of that type are left anywhere.</li>
@@ -722,7 +725,7 @@ document.addEventListener('click',e=>{
  if(a==='newask'){if(ui.confirmNew){bootBanner=false;newGame()}else{ui.confirmNew=true;render();clearTimeout(window._nc);window._nc=setTimeout(()=>{ui.confirmNew=false;render()},4000)}return}
  if(a==='indtoggle'){matOpen=!matOpen;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}render();return}
  if(a==='cont'){bootBanner=false;render();if(!S.over&&!S.summary&&S.players[cur()].bot){clearTimeout(timer);timer=setTimeout(botStep,750)}return}
- if(a==='tips'){tipLv=(tipLv+1)%3;try{localStorage.setItem('cc_tips',tipLv)}catch(x){}render();return}
+ if(a==='tiplv'){tipLv=+v;try{localStorage.setItem('cc_tips',tipLv)}catch(x){}render();return}
  if(a==='tab'){drawer=drawer===v?null:v;render();return}
  if(a==='pp'){ppOpen=ppOpen===+v?-1:+v;render();return}
  if(a==='sumhide'){ui.hideSum=true;render();return}
