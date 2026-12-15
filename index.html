@@ -58,6 +58,8 @@ html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-se
 .btn.go{background:#2f63b3;border-color:#3d74c8;color:#fff}.btn.sm{min-height:40px;font-size:14.5px;padding:4px 10px}.btn.big{min-height:52px;font-size:18px;width:100%}
 .acts{display:grid;gap:6px;margin-top:8px}.acts .btn{min-height:48px;padding:4px}
 .lw{margin-top:8px;padding:8px 10px;border-radius:8px;background:#e8a51429;border:1px solid #e8a514;color:#ffd98a;font-size:15px}.lw b{color:#fff}.lwb{font-size:12px;font-weight:800;background:#e8a514;color:#111;border-radius:8px;padding:0 6px}
+.tips{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;padding:8px 10px;border-radius:8px;background:#5cc4ff14;border:1px solid #2f6f96;font-size:14.5px;line-height:1.35}.tips>b{color:#9fdcff;font-size:13px}.tips p{margin:5px 0 0;padding-left:9px;border-left:3px solid #5cc4ff}.tips p.adv{border-color:var(--accent)}.tips p.hintm{border-color:#9be3b8;background:#2a8a5226;padding:6px 9px;border-radius:0 6px 6px 0}.tips .btn{margin:6px 0 2px;width:100%}#bar .btn.sm{font-size:13.5px;padding:4px 8px;white-space:nowrap}.eraB b{white-space:nowrap}.btn.tipon{border-color:#5cc4ff;color:#9fdcff}
+button.cardf.look{box-shadow:0 2px 6px #0007}
 .urow{display:flex;gap:6px;margin-top:6px}.urow .btn{flex:1}
 .last{margin-top:6px;font-size:14.5px;color:#c9d1db;border-left:3px solid var(--line);padding-left:8px}
 .opts{display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;margin-top:8px}
@@ -255,6 +257,11 @@ function buildOptions(pi){
     for(const o of buildFor(pi,town,type,ci,false,card)){const k=town+type+(o.over||'');if(have.has(k))continue;have.add(k);out.push(o)}}}});
  if(S.actionsLeft>=2&&p.hand.length>=2)for(const town in TOWNS){if(!TOWNS[town].s.length)continue;for(const type of TYPES)
   for(const o of buildFor(pi,town,type,undefined,true)){const k=town+type+(o.over||'');if(!have.has(k)){have.add(k);out.push(o)}}}
+ return out}
+function cardBuilds(pi,ci){ // every build this one card allows
+ const p=S.players[pi],card=p.hand[ci],net=network(pi,true),anywhere=!onBoard(pi),out=[];
+ for(const town in TOWNS){const T=TOWNS[town];if(!T.s.length)continue;if(card.kind==='town'&&card.town!==town)continue;if(card.kind==='ind'&&!anywhere&&!net.has(town))continue;
+  for(const type of TYPES){if(card.kind==='ind'&&card.type!==type)continue;out.push(...buildFor(pi,town,type,ci,false,card))}}
  return out}
 function linkOptions(pi,extraNet){
  const p=S.players[pi],net=extraNet||network(pi),out=[];
@@ -460,8 +467,8 @@ function botOptions(pi){const A=allOptions(pi);let opts=[...A.build,...A.link,..
  if(A.rail2.length){const lv=o=>{const[a,b]=LINKS[o.i];return linkVal(a)+linkVal(b)+.5*(unflippedVal(a)+unflippedVal(b))};
   for(const f of [...A.rail2].sort((x,y)=>lv(y)-lv(x)).slice(0,3))opts=opts.concat(secondRail(pi,f).sort((x,y)=>lv({i:y.i2})-lv({i:x.i2})).slice(0,4))}
  return{A,opts}}
-function botStep(){
- if(S.over)return;const pi=cur(),p=S.players[pi];if(!p.bot)return;
+function botStep(){if(S.over)return;const pi=cur();if(!S.players[pi].bot)return;const b=botPick(pi);act(pi,b.o,b.cis)}
+function botPick(pi){const p=S.players[pi];
  const{A,opts}=botOptions(pi),snap=snapOf(),two=S.actionsLeft>=2&&p.hand.length>=2;
  let cand=opts.map(o=>({o,cis:botCards(pi,o,A)}));
  for(const c of cand)c.v=simulate(snap,pi,c.o,c.cis,()=>evalState(pi))+actBonus(pi,c.o);
@@ -473,7 +480,7 @@ function botStep(){
     return best})}
   cand=cand.slice(0,14)}
  let best=null;for(const c of cand){c.v+=Math.random()*.25;if(!best||c.v>best.v)best=c}
- act(pi,best.o,best.cis)}
+ return best}
 
 /* ---------- render ---------- */
 const icon=(t,c='currentColor',x,y,s)=>x===undefined?`<svg class="ic" style="color:${c}"><use href="#i-${t}"/></svg>`:`<use href="#i-${t}" x="${x}" y="${y}" width="${s}" height="${s}" style="color:${c}"/>`;
@@ -563,12 +570,12 @@ function renderMap(){
  h+=`<style>.tn{font:700 15px system-ui,sans-serif;text-anchor:middle;fill:#efe7d4}.ib{font:800 14px system-ui,sans-serif;text-anchor:middle}.own{font:900 13px system-ui,sans-serif;text-anchor:middle}.ext{font:800 13.5px system-ui,sans-serif;text-anchor:middle;fill:#cfe6f3;letter-spacing:.06em}.lv{font:800 10px system-ui,sans-serif;fill:#fff}.vp{font:800 9.5px system-ui,sans-serif;text-anchor:middle;fill:#111}.mh{font:800 13px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6;letter-spacing:.08em}.sm{font:500 12.5px system-ui,sans-serif;text-anchor:middle;fill:#8e97a3}.rn{font:700 13px system-ui,sans-serif;text-anchor:middle}.rl{font:800 14px system-ui,sans-serif;text-anchor:middle;fill:#e8e3d8}.pr{font:700 12.5px system-ui,sans-serif;text-anchor:middle;fill:#cfc7b6}</style>`;
  document.getElementById('map').innerHTML=h;S.recent=[]}
 const eraBadge=d=>d.e1?`<span class="eb c" title="Canal era only">${icon('canal','#e3f5ff')}canal</span>`:d.e2?`<span class="eb r" title="Rail era only">${icon('rail','#fff4df')}rail</span>`:'';
-function cardHtml(c,i,click,sug){const sel=ui.picked&&ui.picked.includes(i);
+function cardHtml(c,i,click,sug){const sel=(ui.picked&&ui.picked.includes(i))||(click==='hcard'&&ui.cardSel===i);
  const rc=c.kind==='town'?RCOL[c.town]:null,bg=rc?`background:linear-gradient(${rc} 0 48%,#ece3cf 48%,#d6c8a8)`:'';
  const inner=c.kind==='town'?`<div class="ti" style="color:${onColor(rc)}${c.town.length>10?';font-size:10.5px':''}">${esc(c.town)}</div><div class="ss${TOWNS[c.town].s.length>=3?' many':''}">${TOWNS[c.town].s.map(t=>t.includes('|')?`<span style="display:inline-flex;border:1px solid #0005;border-radius:3px">${t.split('|').map(u=>icon(u,TCOLD[u])).join('')}</span>`:icon(t,TCOLD[t])).join('')}</div>`
   :`<div class="ti">${TNAME[c.type]}</div>${icon(c.type,TCOLD[c.type])}`;
  const st=bg+(sel?';outline:3px solid #fff;transform:translateY(-3px)':'');
- return click?`<button class="cardf ${c.kind==='ind'?'ind':''} ${sug?'sug':''}" data-a="card" data-v="${i}" style="${st}">${inner}</button>`:`<div class="cardf ${c.kind==='ind'?'ind':''}" style="${st}">${inner}</div>`}
+ return click?`<button class="cardf ${c.kind==='ind'?'ind':''} ${sug?'sug':''} ${click==='hcard'?'look':''}" data-a="${click==='hcard'?'hcard':'card'}" data-v="${i}" style="${st}">${inner}</button>`:`<div class="cardf ${c.kind==='ind'?'ind':''}" style="${st}">${inner}</div>`}
 function townSheet(name){const T=TOWNS[name],rc=RCOL[name]||'#3a414b';
  let h=`<div class="th" style="background:${rc};color:${onColor(rc)}">${esc(name)}</div>`;
  if(!T.s.length)return h+`<div class="ts">No build spaces. Each link here scores 2 points${T.ext?', and it gives market access':''}.</div>`;
@@ -577,6 +584,34 @@ function townSheet(name){const T=TOWNS[name],rc=RCOL[name]||'#3a414b';
   const d=def(t),q=S.players[t.owner];
   return`<div class="ts"><span class="chip" style="background:${q.color}"></span><span><b>${TNAME[t.type]} ${RM[d.l]}</b> · ${esc(q.name)} · ${t.flipped?`flipped, ★${d.vp} VP`:t.cubes?`${t.cubes} ${t.type} left`:'not flipped yet'}</span></div>`}).join('')}
 const winnerText=()=>{const w=ranking()[0];return w.bot?esc(w.name)+' wins.':'You win!'};
+let tipLv=1;try{const v=localStorage.getItem('cc_tips');if(v!==null)tipLv=+v}catch(e){}
+function tipList(){const me=S.players[0],R1=8-S.round,T=[],A=[],mine=S.tiles.filter(t=>t.owner===0),era=S.era===1?'canal':'rail';
+ const mills=mine.filter(t=>t.type==='cotton'&&!t.flipped),coalU=mine.filter(t=>t.type==='coal'&&!t.flipped&&!hasAccess(reach([t.town])));
+ if(S.era===1&&S.round===1)T.push('This first round gives one action. Build something cheap that can flip, such as a coal mine or a cotton mill.');
+ if(mills.length&&all.sell.length)T.push('You can <b>sell cotton</b> now. Selling flips your mill and the port, which scores VP and raises your income.');
+ else if(mills.length)T.push(`Your cotton mill in ${esc(mills[0].town)} can't sell yet. It needs a ${era} route to an unflipped port, or to a ⚓ market for the distant cotton market.`);
+ if(coalU.length)T.push(`Your coal mine in ${esc(coalU[0].town)} isn't linked to a port or ⚓ market, so its coal only leaves when someone builds nearby. A ${era} link to a port lets it sell.`);
+ if(me.money<8&&all.loan.length)T.push('You are low on cash. A <b>loan</b> gives £10–£30 now and lowers your income a little.');
+ if(me.income<0)T.push(`Your income is negative, so you pay £${-me.income} every round. Flipping tiles raises it.`);
+ if(R1===0)T.push(S.era===1?'Last canal round. Unflipped level I tiles are removed without scoring, so sell or flip what you can, then add canals beside flipped tiles.':'Final round. Only flipped tiles and links score, and leftover money is worth just 1 VP per £10. Spend it on rails beside flipped tiles.');
+ else if(R1===1)T.push(`One more round after this in the ${era} era. Only start things you can flip in time.`);
+ if(S.era===2){const bl=TYPES.filter(t=>{const li=curLv(me,t);return li>=0&&TILES[t][li].e1});if(bl.length)T.push(`Level I tiles can't be built in the rail era. Use <b>Develop</b> to remove your ${bl.map(t=>TNAME[t]+' I').join(', ')} and reach the next level.`)}
+ if(!mine.length&&!S.links.some(l=>l.owner===0)&&S.round>1)T.push('You have nothing on the board, so an industry card can build in any town. Town cards always build in their own town.');
+ if(T.length<3)T.push('Tap a <b>card</b> to see what it can build, or tap a <b>town</b> on the map.');
+ if(T.length<3)T.push('Tiles score only once flipped (★). Each link scores 1 point for every flipped tile in the towns at its two ends.');
+ const ist=curLv(me,'iron'),id=ist>=0?TILES.iron[ist]:null,isp=NI-S.iron,csp=NC-S.coal;
+ if(id&&!(id.e1&&S.era===2)&&isp>=id.out)A.push(`The iron market has ${isp} empty spaces. Your Iron Works ${RM[id.l]} would sell all ${id.out} iron at once and flip immediately.`);
+ if(csp>=3)A.push(`The coal market has ${csp} empty spaces. A coal mine linked to a port or ⚓ market sells straight into it.`);
+ if(S.era===1&&R1>=3&&(me.tiles.coal[0]||me.tiles.iron[0]))A.push('Developing away Coal Mine I and Iron Works I lets you build level II now. Level II and higher tiles stay for the rail era and can score twice.');
+ if(S.round>1||S.era===2)A.push(`You have spent £${me.spent} this round. Whoever spends least goes first next round; going last now and first next gives you two turns in a row.`);
+ if(me.tiles.ship[0]&&(S.era===2?R1>=2:R1<=4))A.push('Shipyards are the biggest tiles (10 and 18 VP). Develop away Shipyard 0 first. They need coal and iron, and fit only Liverpool, Birkenhead and Barrow.');
+ if(S.era===2&&R1<=2)A.push('Two rails in one action cost £15 + 2 coal and save an action. Aim links at towns with the most flipped tiles, whoever owns them.');
+ if(S.era===1&&R1<=1)A.push('Canals cost £3 and score 1 point per flipped tile at each end, yours or not. They are a strong use of spare actions now.');
+ if(mills.length&&S.dcm.pos>=6)A.push('The distant cotton market is nearly closed. Sell through a port if you can.');
+ A.push('Coal from a connected mine is free, even an opponent\'s, though each cube helps flip their tile. Iron is free from any iron works on the board.');
+ return{T,A}}
+function tipBox(){if(!tipLv)return'';const{T,A}=tipList(),adv=tipLv===2;
+ return`<div class="tips"><b>${adv?'Strategy tips':'Tips'}</b>${adv?(ui.hint?`<p class="hintm">Suggested move: <b>${esc(ui.hint)}</b></p>`:'<button class="btn sm" data-a="hint">Suggest a move</button>'):''}${T.slice(0,adv?2:3).map(x=>`<p>${x}</p>`).join('')}${adv?A.slice(0,3).map(x=>`<p class="adv">${x}</p>`).join(''):''}</div>`}
 function loanWarn(){if(S.era!==2||S.round<2||S.round>4)return'';const n=5-S.round;
  return`<div class="lw">⚠ ${n===1?'<b>Last chance for loans.</b> Loans close after this round.':`<b>${n} rounds left to take a loan.</b> Loans close after round 4.`}</div>`}
 function renderBar(){
@@ -590,7 +625,7 @@ function renderBar(){
  else if(S.awaitEnd)h=`<div class="prompt"><span class="msg">Turn complete</span></div><div class="acts"><button class="btn go big" data-a="endturn">End turn</button></div>${undoRow}`;
  else{if(!all)all=allOptions(0);
   if(!ui.mode){const M=[['build','Build'],['link',S.era===1?'Canal':'Rail'],...(S.era===2?[['rail2','Rail ×2']]:[]),['sell','Sell'],['develop','Develop'],['loan','Loan'],['pass','Pass']];
-   h=`<div class="prompt"><span class="msg">Your turn <i>(${S.actionsLeft} left)</i></span><span class="hint">tap an action or a town</span></div>${loanWarn()}<div class="acts" style="grid-template-columns:repeat(${M.length>6?4:3},minmax(0,1fr))">${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='loan'&&loanWarn()?` <small class="lwb">${5-S.round===1?'last':5-S.round+' left'}</small>`:''}</button>`).join('')}</div>${undoRow}`}
+   h=`<div class="prompt"><span class="msg">Your turn <i>(${S.actionsLeft} left)</i></span><span class="hint">tap an action or a town</span></div>${loanWarn()}<div class="acts" style="grid-template-columns:repeat(${M.length>6?4:3},minmax(0,1fr))">${M.map(([k,n])=>`<button class="btn ${k==='pass'?'':'go'}" data-a="mode" data-v="${k}" ${all[k].length?'':'disabled'}>${n}${k==='loan'&&loanWarn()?` <small class="lwb">${5-S.round===1?'last':5-S.round+' left'}</small>`:''}</button>`).join('')}</div>${undoRow}${tipBox()}`}
   else if(ui.pending){const o=ui.pending;let sb='';
    if(!o.dbl){const use=me.hand.map(c=>all.build.filter(b=>b.ci!==undefined&&cardKey(me.hand[b.ci])===cardKey(c)).length);ui.sug=use.indexOf(Math.min(...use));
     sb=`<div class="acts"><button class="btn go" data-a="card" data-v="${ui.sug}">Discard ${esc(cardName(me.hand[ui.sug]))} (suggested)</button></div>`}
@@ -619,19 +654,19 @@ function renderBar(){
     const price=o.act==='loan'||o.act==='sell'?'':`<span class="pr2">£${o.act==='rail2first'?'…':o.total}</span>`;
     return`<button class="opt orow" data-a="opt" data-v="${i}"><span class="om">${main}${tags?`<span class="tgs">${tags}</span>`:''}</span>${price}</button>`};
    let body='',msg='';
-   if(ui.mode==='build'&&!ui.btype&&!ui.town){
+   if(ui.mode==='build'&&!ui.btype&&!ui.town&&ui.cardSel==null){
     msg='Build — <i>pick an industry, or tap a town</i>';
     body=TYPES.map(t=>{const n=ui.base.filter(o=>o.type===t),li=curLv(me,t),towns=new Set(n.map(o=>o.town)).size;
      return`<button class="opt orow" data-a="btype" data-v="${t}" ${n.length?'':'disabled'} style="${n.length?'':'opacity:.4'}"><span class="om">${icon(t,TCOL[t])}<b>${TNAME[t]} ${li<0?'':RM[TILES[t][li].l]}</b></span><span class="pr2" style="font-size:14px">${n.length?`${towns} town${towns>1?'s':''}`:'—'}</span></button>`}).join('')}
    else{
     let os=ui.opts.map((o,i)=>[o,i]);if(ui.mode==='build'&&ui.town)os=os.filter(([o])=>o.town===ui.town);
     os.sort((x,y)=>(!!x[0].dbl-!!y[0].dbl)||(!!x[0].over-!!y[0].over)||(x[0].total-y[0].total));
-    msg=ui.mode==='build'?(ui.town?'Build here':`Build ${TNAME[ui.btype]} — <i>tap a town, or pick below</i>`):ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
-    body=(ui.mode==='build'&&ui.town?townSheet(ui.town):'')+(os.map(([o,i])=>row(o,i)).join('')||'<div class="hint">Nothing you can build here right now.</div>')}
+    msg=ui.mode==='build'?(ui.cardSel!=null?`Builds with your <i>${esc(cardName(me.hand[ui.cardSel]))}</i> card${ui.town?' in '+esc(ui.town):''}`:ui.town?'Build here':`Build ${TNAME[ui.btype]} — <i>tap a town, or pick below</i>`):ui.mode==='link'||ui.mode==='rail2'?`${ui.mode==='rail2'?'First rail':S.era===1?'Canal':'Rail'} — <i>tap a gold route, or pick below</i>`:ui.mode==='rail2b'?'Second rail — <i>tap a gold route, or pick below</i>':ui.mode==='loan'?'Choose a loan':ui.mode==='sell'?'Choose a sale':'Choose';
+    body=(ui.mode==='build'&&ui.town?townSheet(ui.town):'')+(os.map(([o,i])=>row(o,i)).join('')||`<div class="hint">${ui.cardSel!=null&&!ui.town?(me.hand[ui.cardSel].kind==='town'?'This card has no build right now: its town may be full, you may already have a tile there this era, or you may not be able to afford or supply the tile.':'This card has no build right now: it needs a free space of this industry in a town on your network, and the money and resources for your next tile.'):'Nothing you can build here right now.'}</div>`)}
    h=`<div class="prompt"><span class="msg">${msg}</span><button class="btn sm" data-a="cancel">Back</button></div>${ui.mode==='loan'?loanWarn():''}<div class="opts">${body}</div>`}}
- document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again to restart':'New game'}</button>`}`;
+ document.getElementById('bar').innerHTML=`<div class="eraB ${S.era===1?'cn':'rl'}">${icon(S.era===1?'canal':'rail','#fff')}<div><small>${S.era===1?'CANAL ERA':'RAIL ERA'}</small><b>Round ${Math.min(S.round,8)} of 8</b></div></div>${bootBanner?'':`<button class="btn sm ${tipLv?'tipon':''}" data-a="tips">Tips: ${['Off','Basic','Advanced'][tipLv]}</button><button class="btn sm" data-a="newask">${ui.confirmNew?'Tap again':'New'}</button>`}`;
  document.getElementById('ctx').innerHTML=h;
- document.getElementById('panel').className=h.includes('class="opts')?'listing':''}
+ document.getElementById('panel').className=h.includes('class="opts')&&ui.cardSel==null?'listing':''}
 let drawer=null,ppOpen=-1;
 function renderSide(){
  const pi=cur();
@@ -658,14 +693,14 @@ function renderSide(){
 <li><b>Loans</b>: £10/£20/£30 for 1/2/3 income levels, not in the last 4 rail rounds. Negative income you can't pay sells off your tiles at half cost, then costs VP.</li></ul>`:S.log.slice(0,100).map(ent).join('')}</div>`}
 let matOpen=false;try{matOpen=localStorage.getItem('cc_matopen')==='1'}catch(e){}
 function renderMat(){
- const me=S.players[0],pick=!S.over&&!bootBanner&&cur()===0&&ui.pending;
+ const me=S.players[0],myT=!S.over&&!bootBanner&&cur()===0&&!S.awaitEnd,pick=myT&&ui.pending,look=myT&&!ui.pending;
  let m='<div class="ind-mat">';
  for(const t of TYPES){const li0=curLv(me,t);m+=`<div class="lab">${icon(t,TCOL[t])}${TNAME[t]}</div>`;
   const L=TILES[t];for(let k=0;k<4;k++){const d=L[k];if(!d){m+='<div></div>';continue}
    const left=me.tiles[t][k];const res=[d.coal?d.coal+' coal':'',d.iron?d.iron+' iron':''].filter(Boolean).join(' ');
    m+=`<div class="it ${k===li0?'cur':''} ${left?'':'gone'}"><b>${RM[d.l]}</b> ×${left}${eraBadge(d)}${d.nb?'<br>develop away':`<br>£${d.cost}${res?'+'+res.replace(' coal','c').replace(' iron','i'):''} ★${d.vp} +${d.inc}`}</div>`}}
  m+='</div>';
- document.getElementById('mat').innerHTML=`<h2 class="${pick?'act':''}">${pick?'Tap a card to discard':'Your hand'}</h2><div class="hand">${me.hand.map((c,i)=>cardHtml(c,i,pick,pick&&i===ui.sug)).join('')||'<span class="hint" style="grid-column:1/-1">No cards — wait for the next era.</span>'}</div>`;
+ document.getElementById('mat').innerHTML=`<h2 class="${pick?'act':''}">${pick?'Tap a card to discard':look?'Your hand <span style="font-weight:400">· tap a card to see its builds</span>':'Your hand'}</h2><div class="hand">${me.hand.map((c,i)=>cardHtml(c,i,pick?'card':look?'hcard':'',pick&&i===ui.sug)).join('')||'<span class="hint" style="grid-column:1/-1">No cards — wait for the next era.</span>'}</div>`;
  const pop=document.getElementById('indpop');
  pop.innerHTML=matOpen?`<div class="iphead"><b>Your industries</b><span class="hint">cost · ★ VP · + income spaces; c = coal, i = iron</span><button class="btn sm" data-a="indtoggle">Close</button></div>${m}`:'';
  pop.style.display=matOpen?'block':'none';
@@ -687,6 +722,7 @@ document.addEventListener('click',e=>{
  if(a==='newask'){if(ui.confirmNew){bootBanner=false;newGame()}else{ui.confirmNew=true;render();clearTimeout(window._nc);window._nc=setTimeout(()=>{ui.confirmNew=false;render()},4000)}return}
  if(a==='indtoggle'){matOpen=!matOpen;try{localStorage.setItem('cc_matopen',matOpen?'1':'0')}catch(x){}render();return}
  if(a==='cont'){bootBanner=false;render();if(!S.over&&!S.summary&&S.players[cur()].bot){clearTimeout(timer);timer=setTimeout(botStep,750)}return}
+ if(a==='tips'){tipLv=(tipLv+1)%3;try{localStorage.setItem('cc_tips',tipLv)}catch(x){}render();return}
  if(a==='tab'){drawer=drawer===v?null:v;render();return}
  if(a==='pp'){ppOpen=ppOpen===+v?-1:+v;render();return}
  if(a==='sumhide'){ui.hideSum=true;render();return}
@@ -712,6 +748,8 @@ document.addEventListener('click',e=>{
  else if(a==='card'){const o=ui.pending;if(!o)return;const i=+v;
   if(o.dbl){ui.picked=ui.picked.includes(i)?ui.picked.filter(x=>x!==i):[...ui.picked,i];if(ui.picked.length<2){render();return}all=null;act(0,o,ui.picked);return}
   all=null;act(0,o,i);return}
+ else if(a==='hint'){const b=botPick(0);ui.hint=b.o.label.replace(/ · card: /,' — using your card: ')}
+ else if(a==='hcard'){if(ui.pending)return;const i=+v;if(ui.cardSel===i)reset();else{matOpen=false;const o=cardBuilds(0,i);ui={mode:'build',opts:o,base:o,btype:null,pending:null,town:null,picked:[],devSel:[],fromMap:true,cardSel:i}}}
  else if(a==='btype'){ui.btype=v;ui.opts=ui.base.filter(o=>o.type===v)}
  else if(a==='devpick'){ui.devSel=[...(ui.devSel||[]),v];if(ui.devSel.length===2){const key=ts=>[...ts].sort((x,y)=>TYPES.indexOf(x)-TYPES.indexOf(y)).join('+');const o=ui.opts.find(o=>key(o.types)===key(ui.devSel));if(o)ui.pending=o;else ui.devSel.pop()}}
  else if(a==='devone'){const o=ui.opts.find(o=>o.types.length===1&&o.types[0]===ui.devSel[0]);if(o)ui.pending=o}
